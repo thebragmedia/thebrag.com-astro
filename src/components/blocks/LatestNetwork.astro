@@ -1,0 +1,167 @@
+---
+type Article = {
+	image: string
+	title: string
+	excerpt: string
+	category: string
+	link: string
+	brand_link: string
+	brand_logo: string
+}
+
+interface Props {
+    articles: Article[]
+}
+
+const { articles } = Astro.props
+---
+<section class="overflow-hidden bg-black pt-8 pb-10 px-4 rounded-t-md">
+    <div class="flex font-serif mb-4 italic font-thin items-center justify-center">
+        <div class="text-white text-xs mr-1">Must read on</div>
+        <img src={ `${ import.meta.env.IMAGES_URL }/common/pubs/TBM_White.png` } width="150px" alt="">
+    </div>
+    <div class="flex">
+        <div class="w-1/4 px-4">
+            <div class="mb-4 h-[19rem]">					
+                <div class="overflow-hidden flex h-48 mb-4">
+                    <figure class="relative w-full max-h-48">
+                        <a href={ articles[1].link } target="_blank">
+                            <img 
+                                src={ articles[1].image }
+                                class="w-auto object-cover absolute object-top obeject-center top-2/4 left-2/4 max-w-none h-[calc(100%+.125rem)] transform -translate-x-2/4 -translate-y-2/4"
+                            />
+                        </a>
+                    </figure>
+                </div>
+                <div>
+                    <img
+                        src={ articles[1].brand_logo } 
+                        class="h-5 inline-block"
+                    />
+                </div>
+                <div class="py-2">
+                    <a href={ articles[1].link } target="_blank">
+                        <h2 
+                            set:html={ articles[1].title }
+                            class="text-white font-serif font-bold text-sm"
+                        />
+                    </a>
+                </div>
+            </div>
+            <div class="mb-4 h-[19rem]">					
+                <div class="overflow-hidden flex h-48 mb-4">
+                    <figure class="relative w-full max-h-48">
+                        <a href={ articles[2].link } target="_blank">
+                            <img 
+                                src={ articles[2].image }
+                                class="w-auto object-cover absolute object-top obeject-center top-2/4 left-2/4 max-w-none h-[calc(100%+.125rem)] transform -translate-x-2/4 -translate-y-2/4"
+                            />
+                        </a>
+                    </figure>
+                </div>
+                <div>
+                    <img
+                        src={ articles[2].brand_logo } 
+                        class="h-5 inline-block"
+                    />
+                </div>
+                <div class="py-2">
+                    <a href={ articles[2].link } target="_blank">
+                        <h2 
+                            set:html={ articles[2].title }
+                            class="text-white font-serif font-bold text-sm"
+                        />
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="w-2/4 px-2 h-[38rem]">
+            <div>					
+                <div class="overflow-hidden flex h-96 mb-4">
+                    <figure class="relative w-full max-h-96">
+                        <a href={ articles[0].link } target="_blank">
+                            <img 
+                                src={ articles[0].image }
+                                class="w-auto object-cover absolute object-top obeject-center top-2/4 left-2/4 max-w-none h-[calc(100%+.125rem)] transform -translate-x-2/4 -translate-y-2/4"
+                            />
+                        </a>
+                    </figure>
+                </div>
+                <div>
+                    <img
+                        src={ articles[0].brand_logo } 
+                        class="h-5 inline-block"
+                    />
+                </div>
+                <div class="py-2">
+                    <a href={ articles[0].link } target="_blank">
+                        <h2 
+                            set:html={ articles[0].title }
+                            class="text-white font-serif font-bold text-xl"
+                        />
+                    </a>
+                </div>
+                <a href={ articles[0].link } target="_blank">
+                    <p
+                        set:html={ articles[0].excerpt }
+                        class="text-white font-sans text-base"
+                    />
+                </a>
+            </div>
+        </div>
+        <div class="w-1/4 px-4">
+            <div class="mb-4 h-[19rem]">					
+                <div class="overflow-hidden flex h-48 mb-4">
+                    <figure class="relative w-full max-h-48">
+                        <a href={ articles[3].link } target="_blank">
+                            <img 
+                                src={ articles[3].image }
+                                class="w-auto object-cover absolute object-top obeject-center top-2/4 left-2/4 max-w-none h-[calc(100%+.125rem)] transform -translate-x-2/4 -translate-y-2/4"
+                            />
+                        </a>
+                    </figure>
+                </div>
+                <div>
+                    <img
+                        src={ articles[3].brand_logo } 
+                        class="h-5 inline-block"
+                    />
+                </div>
+                <div class="py-2">
+                    <a href={ articles[3].link } target="_blank">
+                        <h2 
+                            set:html={ articles[3].title }
+                            class="text-white font-serif font-bold text-sm"
+                        />
+                    </a>
+                </div>
+            </div>
+            <div class="mb-4 h-[19rem]">					
+                <div class="overflow-hidden flex h-48 mb-4">
+                    <figure class="relative w-full max-h-48">
+                        <a href={ articles[4].link } target="_blank">
+                            <img 
+                                src={ articles[4].image }
+                                class="w-auto object-cover absolute object-top obeject-center top-2/4 left-2/4 max-w-none h-[calc(100%+.125rem)] transform -translate-x-2/4 -translate-y-2/4"
+                            />
+                        </a>
+                    </figure>
+                </div>
+                <div>
+                    <img
+                        src={ articles[4].brand_logo } 
+                        class="h-5 inline-block"
+                    />
+                </div>
+                <div class="py-2">
+                    <a href={ articles[4].link } target="_blank">
+                        <h2 
+                            set:html={ articles[4].title }
+                            class="text-white font-serif font-bold text-sm"
+                        />
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,49 @@
+---
+import Article from '@components/items/Article.astro'
+import Billboard from '@components/units/Billboard.astro'
+import Mrec from '@components/units/Mrec.astro'
+
+interface Props {
+    articles: {
+        image: string
+        title: string
+        excerpt: string
+        category: string
+        link: string
+        brand_link?: string
+        brand_logo?: string
+    }
+    brand_logo: string
+    brand_link: string
+}
+
+const { articles, brand_logo, brand_link, width } = Astro.props
+---
+<section class="bg-white">
+    <div class="p-4 pb-0 min-h-[15.625rem] w-full m-auto max-w-[62.5rem] flex justify-center">
+        <Billboard />
+    </div>
+</section>
+<section class="bg-white">
+    <div class="py-8 px-4">
+        <div class="flex justify-center">
+            <img src={ brand_logo } width={ width } >
+        </div>
+        <hr class="mt-4 mb-8 border-t-0 border-b-2 border-b-grey">
+        <div class="flex-grow overflow-hidden">
+            <div class="grid grid-cols-3 gap-4">
+                {
+                    articles.map((article: Article) => (
+                        <Article {...article} />
+                    ))
+                }
+                <Mrec />
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <a href={ brand_link } class="font-serif font-bold text-sm uppercase bg-white border-2 border-black px-4 py-2 rounded-[10rem] inline-block" target="_blank">
+                More Articles >
+            </a>
+        </div>
+    </div>
+</section>

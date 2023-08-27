@@ -1,0 +1,107 @@
+export async function get( url ) {
+    try {
+        const response = await fetch(url)
+        const data = await response.json()
+        
+        return [ data, null ]
+    } catch (error) {
+        return [ null, error ]
+    }
+}
+
+export async function getLatest() {
+    const [ data, error ] = await get(import.meta.env.TB_LATEST_URL)
+
+    if (error) {
+        console.error(error)
+        return null
+    }
+
+    return data
+}
+
+export async function getSpotlight() {
+    const [ data, error ] = await get(import.meta.env.TB_LATEST_NETWORK_URL)
+
+    if (error) {
+        console.error(error)
+        return null
+    }
+
+    return data
+}
+
+
+export async function getVotw() {
+    const [ data, error ] = await get(import.meta.env.TB_VOTW_URL)
+
+    if (error) {
+        console.error(error)
+        return null
+    }
+
+    return data
+}
+
+export async function getRotw() {
+    const [ data, error ] = await get(import.meta.env.TB_ROTW_URL)
+
+    if (error) {
+        console.error(error)
+        return null
+    }
+
+    return data
+}
+
+export async function getLatestRSAU() {
+    const [ data, error ] = await get(import.meta.env.RS_LATEST_URL)
+
+    if (error) {
+        console.error(error)
+        return null
+    }
+
+    const articles = data.map(article => {
+        let category = article.yoast_head_json.schema['@graph'][0].articleSection
+            category = category.length > 1 ? category[1] : category[0]
+
+        return {
+            image: article.yoast_head_json.og_image[0].url,
+            title: article.title.rendered,
+            excerpt: article.yoast_head_json.description.split('.')[0] + '.',
+            category,
+            link: article.link,
+            brand_logo: 'https://images.thebrag.com/common/brands/au.rollingstone.png',
+            'brand_link': 'https://au.rollingstone.com'
+        }
+    })
+
+    return articles
+}
+
+export async function getLatestVARAU() {
+    const [ data, error ] = await get(import.meta.env.VAR_LATEST_URL)
+
+    if (error) {
+        console.error(error)
+        return null
+    }
+
+    const articles = data.map(article => {
+        let category = article.yoast_head_json.schema['@graph'][0].articleSection
+            category = category.length > 1 ? category[1] : category[0]
+
+        return {
+            image: article.yoast_head_json.og_image[0].url,
+            title: article.title.rendered,
+            excerpt: article.yoast_head_json.description.split('.')[0] + '.',
+            category,
+            link: article.link,
+            brand_logo: 'https://images.thebrag.com/common/brands/au.variety.png',
+            'brand_link': 'https://au.variety.com'
+        }
+    })
+
+    return articles
+}

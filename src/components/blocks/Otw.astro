@@ -1,0 +1,51 @@
+---
+interface Props {
+    votw: {
+        artist: string
+        song: string
+        link: string
+        image: string
+    }
+    rotw: {
+        artist: string
+        title: string
+        link: string
+        image: string
+    }
+}
+
+const { votw, rotw } = Astro.props
+---
+<section class="bg-black">
+    <div class="py-8 px-4 flex items-start">
+        <div class="px-4 flex-[2_1_0%]">
+            <h3 class="text-white text-xl mb-4 font-bold font-serif">Video <span class="text-light font-extralight">of the week</span></h3>
+            <a href={ votw.link } target="_blank"  class="relative block overflow-hidden h-[19.375rem]">
+                <div
+                    style={{ backgroundImage: `url(${votw.image})` }}
+                    class="video-record h-[19.375rem] bg-cover bg-no-repeat bg-center rounded-2xl"
+                >
+                    <img class="w-24 z-10 absolute top-1/2 left-1/2 transform -translate-x-2/4 -translate-y-2/4" src={ `${ import.meta.env.IMAGES_URL }/tb/icons/controller-play.svg` } alt="Play" title="Play">
+                </div>
+            </a>
+            <h4 class="mt-0 text-center md:mt-6 mb-4 font-medium text-white font-serif">
+                { votw.artist } - <span class="font-extralight">{ votw.song }</span>
+            </h4>
+        </div>
+
+        <div class="flex-[1_1_0%] px-4 mt-6 md:mt-0">
+            <h3 class="text-white text-xl mb-4 font-bold font-serif">Record <span class="text-light font-extralight">of the week</span></h3>
+            <a 
+                href={ rotw.link } 
+                target="_blank" 
+                class="relative block overflow-hidden h-[19.375rem] bg-cover bg-no-repeat bg-center rounded-2xl -indent-52" 
+                style={{ backgroundImage: `url(${rotw.image})` }}
+                rel="noreferrer"> 
+                    { rotw.artist } - { rotw.title }
+            </a>
+            <h4 class="mt-0 text-center md:mt-6 mb-4 font-medium text-white font-serif">
+                { rotw.artist } - <span class="font-extralight">{ rotw.title }</span>
+            </h4>
+        </div>
+    </div>
+</section>

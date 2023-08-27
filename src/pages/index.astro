@@ -1,0 +1,57 @@
+---
+// # libs
+import { getSpotlight, getLatest, getVotw, getRotw, getLatestRSAU, getLatestVARAU } from '@libs/api'
+
+// # site layout
+import Layout from '@layouts/Layout.astro'
+
+// # blocks
+import LatestNetwork from '@components/blocks/LatestNetwork.astro'
+import Latest from '@components/blocks/Latest.astro'
+import Otw from '@components/blocks/Otw.astro'
+import Section from '@components/blocks/Section.astro'
+
+// # components
+import Billboard from '@components/units/Billboard.astro'
+
+const spotlight = await getSpotlight()
+
+const votw = await getVotw()
+const rotw = await getRotw()
+
+const latest = await getLatest()
+const latestRSAU = await getLatestRSAU()
+const latestVARAU = await getLatestVARAU()
+
+---
+<Layout>
+	<main class="mt-20">
+		<div class="z-10 w-full max-w-[62.5rem] m-auto">
+			<div class="p-4 min-h-[15.625rem] w-full m-auto max-w-[62.5rem] flex justify-center">
+				<Billboard />
+			</div>
+			<LatestNetwork 
+				articles={ spotlight }
+			/>
+			<Latest 
+				articles={ latest }
+			/>
+			<Otw 
+				votw={ votw }
+				rotw={ rotw }
+			/>
+			<Section 
+				articles={ latestRSAU }
+				brand_link="https://au.rollingstone.com"
+				brand_logo={ `${ import.meta.env.IMAGES_URL }/assets/images/RSAU_Primary.png` }
+				width={ 200 }
+			/>
+			<Section 
+				articles={ latestVARAU }
+				brand_link="https://au.variety.com"
+				brand_logo={ `${ import.meta.env.IMAGES_URL }/common/brands/au.variety-dark.png` }
+				width={ 150 }
+			/>
+		</div>
+	</main>
+</Layout>

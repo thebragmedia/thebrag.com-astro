@@ -1,0 +1,49 @@
+---
+type Article = {
+	image: string
+	title: string
+	excerpt: string
+	category: string
+	link: string
+	brand_link: string
+	brand_logo: string
+}
+
+interface Props {
+    articles: Article[]
+}
+
+import Article from '@components/items/Article.astro'
+
+const { articles } = Astro.props
+---
+<section class="py-2 bg-white w-full max-w-[62.5rem] m-auto">
+    <div class="m-8 mb-12">
+        <h1 class="font-bold uppercase font-serif text-lg text-center text-black">
+            The Latest
+        </h1>
+        <hr class="mt-4 mb-8 border-t-0 border-b-2 border-b-grey">
+        <div class="flex">
+            <a class="w-24 flex items-center justify-start">
+                <img src={ `${ import.meta.env.IMAGES_URL }/tb/icons/arrow.svg` } width="25" height="25" />
+            </a>
+            <div class="flex-grow overflow-hidden">
+                <div class="grid grid-cols-6 gap-4 w-[106rem] bg-white">
+                    {
+                        articles.map((article: Article) => (
+                            <Article {...article} />
+                        ))
+                    }
+                </div>
+            </div>
+            <a class="w-24 flex items-center justify-end">
+                <img src={ `${ import.meta.env.IMAGES_URL }/tb/icons/arrow.svg` } width="25" height="25" class=" rotate-180" />
+            </a>
+        </div>
+    </div>
+    <div class="text-center mb-8">
+        <a href="#" class="font-serif font-bold text-sm uppercase bg-white border-2 border-black px-4 py-2 rounded-[10rem]">
+            More Articles >
+        </a>
+    </div>
+</section>
