@@ -1,9 +1,9 @@
-<header class="fixed w-full bg-black h-14 top-6 z-10 flex justify-between items-center p-2">
-    <div class="w-48 flex justify-between items-center ml-6">
+<header class="fixed w-full bg-black h-14 z-20 justify-between items-center p-2 hidden xl:flex sm:fixed sm:top-6">
+    <a href="/" class="w-48 flex justify-between items-center ml-6">
         <img src="https://the-brag.vercel.app/_astro/bragheader.7265cc61.png" alt="" class="h-8">
-    </div>
-    <nav class="max-w-[62.5rem] w-full">
-        <ul class="text-white font-serif text-sm flex items-center justify-evenly">
+    </a>
+    <nav class="max-w-[60.625rem] w-full mx-auto">
+        <ul class="text-white font-serif text-xs uppercase flex items-center justify-evenly">
             <li>
                 <a class="hover:text-primary" href="/podcasts">
                     Podcasts
@@ -36,15 +36,10 @@
             </li>
         </ul>
     </nav>
-    <div class="w-48 flex justify-between items-center mr-6">
-        <a href="https://thebrag.com/wp-login.php?redirect_to=https%3A%2F%2Fthebrag.com" class="hover:text-primary text-white text-xs font-bold underline font-serif">
+    <div class="w-48 flex justify-end items-center mr-6">
+        <a href="https://thebrag.com/wp-login.php?redirect_to=https%3A%2F%2Fthebrag.com" class="hover:text-primary mr-6 text-white text-xs font-bold uppercase font-serif">
             Login / Signup
         </a>
-        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white">
-            <path 
-                d="M22 12c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1s.4-1 1-1h18c.6 0 1 .4 1 1zM3 7h18c.6 0 1-.4 1-1s-.4-1-1-1H3c-.6 0-1 .4-1 1s.4 1 1 1zM21 17H3c-.6 0-1 .4-1 1s.4 1 1 1h18c.6 0 1-.4 1-1s-.4-1-1-1z" fill="currentColor" />
-            />
-        </svg>
         <svg
             class="h-6 w-6 text-white"
             xmlns="http://www.w3.org/2000/svg"
@@ -58,3 +53,8 @@
         </svg>
     </div>
 </header>
+<!-- <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white">
+    <path 
+        d="M22 12c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1s.4-1 1-1h18c.6 0 1 .4 1 1zM3 7h18c.6 0 1-.4 1-1s-.4-1-1-1H3c-.6 0-1 .4-1 1s.4 1 1 1zM21 17H3c-.6 0-1 .4-1 1s.4 1 1 1h18c.6 0 1-.4 1-1s-.4-1-1-1z" fill="currentColor" />
+    />
+</svg> -->

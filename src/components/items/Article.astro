@@ -1,27 +1,27 @@
 ---
 const { category, image, title, excerpt, link } = Astro.props
 ---
-<a href={ link } class="block" target="_blank">
-    <div 
-        set:html={ category }
-        class="uppercase mb-1 text-light font-serif font-medium text-sm"
-    />
-    <div class="overflow-hidden flex h-32 mb-4 bg-primary">
-        <figure class="relative w-full max-h-32">
+<a href={ link } class="flex w-full flex-col sm:block mb-8" target="_blank">
+    <div class="overflow-hidden sm:flex h-36 mb-4">
+        <figure class="relative w-full max-h-36">
             <img 
                 src={ image }
-                class="h-auto object-cover absolute object-top obeject-center top-2/4 left-2/4 max-w-none w-[calc(100%+.106rem)] transform -translate-x-2/4 -translate-y-2/4"
+                class=""
             />
         </figure>
     </div>
-    <div class="mb-2">
-        <h2 
-            set:html={ title }
-            class="text-black font-serif font-bold text-lg px-4"
-        />
-    </div>
+    <span 
+        set:html={ category }
+        class="uppercase mb-1 text-light font-serif font-medium text-sm sm:px-4 whitespace-normal"
+    />
+    <h2 
+        set:html={ title }
+        class="text-black font-serif font-bold text-base sm:px-4 mb-2 whitespace-normal"
+    />
     <p
         set:html={ excerpt }
-        class="text-black font-sans text-base px-4"
+        class="text-black font-sans text-base sm:px-4 whitespace-normal"
     />
-</div>
+</a>
+
+<!-- class="h-auto object-cover absolute object-top obeject-center top-2/4 left-2/4 max-w-none w-[calc(100%+.106rem)] transform -translate-x-2/4 -translate-y-2/4" -->

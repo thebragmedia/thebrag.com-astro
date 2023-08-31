@@ -13,22 +13,23 @@ interface Props {
     articles: Article[]
 }
 
+import '@/node_modules/@glidejs/glide/dist/css/glide.core.min.css'
+
 import Article from '@components/items/Article.astro'
+import ButtonLink from '@components/items/ButtonLink.astro'
 
 const { articles } = Astro.props
+
 ---
-<section class="py-2 bg-white w-full max-w-[62.5rem] m-auto">
-    <div class="m-8 mb-12">
+<section class="py-2 bg-yellow w-full max-w-[62.5rem] m-auto">
+    <div class="m-6">
         <h1 class="font-bold uppercase font-serif text-lg text-center text-black">
             The Latest
         </h1>
         <hr class="mt-4 mb-8 border-t-0 border-b-2 border-b-grey">
-        <div class="flex">
-            <a class="w-24 flex items-center justify-start">
-                <img src={ `${ import.meta.env.IMAGES_URL }/tb/icons/arrow.svg` } width="25" height="25" />
-            </a>
-            <div class="flex-grow overflow-hidden">
-                <div class="grid grid-cols-6 gap-4 w-[106rem] bg-white">
+        <div id="latest" class="glide sm:px-12 mb-8">
+            <div class="glide__track" data-glide-el="track">
+                <div class="glide__slides">
                     {
                         articles.map((article: Article) => (
                             <Article {...article} />
@@ -36,14 +37,47 @@ const { articles } = Astro.props
                     }
                 </div>
             </div>
-            <a class="w-24 flex items-center justify-end">
-                <img src={ `${ import.meta.env.IMAGES_URL }/tb/icons/arrow.svg` } width="25" height="25" class=" rotate-180" />
-            </a>
+            <div class="glide__arrows w-full justify-between items-center absolute left-0 top-1/2 hidden sm:flex" data-glide-el="controls">
+                <a class="glide__arrow glide__arrow--left cursor-pointer" data-glide-dir="<">
+                    <img src={ `${ import.meta.env.IMAGES_URL }/tb/icons/arrow.svg` } width="25" height="25" />
+                </a>
+                <a class="glide__arrow glide__arrow--right cursor-pointer" data-glide-dir=">">
+                    <img src={ `${ import.meta.env.IMAGES_URL }/tb/icons/arrow.svg` } width="25" height="25" class=" rotate-180" />
+                </a>
+            </div>
+            <div class="glide__bullets sm:hidden flex justify-evenly items-center w-1/3 m-auto transition-all absolute left-0 right-0" data-glide-el="controls[nav]">
+                <button class="glide__bullet bg-light w-2 h-2 rounded-3xl cursor-pointer" data-glide-dir="=0"></button>
+                <button class="glide__bullet bg-light w-2 h-2 rounded-3xl cursor-pointer" data-glide-dir="=1"></button>
+                <button class="glide__bullet bg-light w-2 h-2 rounded-3xl cursor-pointer" data-glide-dir="=2"></button>
+                <button class="glide__bullet bg-light w-2 h-2 rounded-3xl cursor-pointer" data-glide-dir="=3"></button>
+                <button class="glide__bullet bg-light w-2 h-2 rounded-3xl cursor-pointer" data-glide-dir="=4"></button>
+                <button class="glide__bullet bg-light w-2 h-2 rounded-3xl cursor-pointer" data-glide-dir="=5"></button>
+            </div>
+        </div>
+        <div class="text-center mb-8">
+            <div class="text-center mt-4">
+                <ButtonLink link="https://thebrag.com/page/2/" />
+            </div>
         </div>
     </div>
-    <div class="text-center mb-8">
-        <a href="#" class="font-serif font-bold text-sm uppercase bg-white border-2 border-black px-4 py-2 rounded-[10rem]">
-            More Articles >
-        </a>
-    </div>
 </section>
+<script>
+    import Glide from '@glidejs/glide'
+
+    const glide = new Glide('#latest', {
+        type: 'carousel',
+        perView: 3,
+        focusAt: 0,
+        gap: 16,
+        breakpoints: {
+            800: {
+                perView: 2
+            },
+            480: {
+                perView: 1
+            }
+        }
+    })
+
+    glide.mount()
+</script>

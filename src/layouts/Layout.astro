@@ -5,6 +5,7 @@ import '@fontsource/poppins/200.css';
 import Network from '@components/blocks/Network.astro'
 import Header from '@components/blocks/Header.astro'
 import Footer from '@components/blocks/Footer.astro'
+import NetworkMenu from '@components/blocks/NetworkMenu.astro'
 
 const title = 'The Brag | The Ultimate Newsletter Network'
 const description = 'The Brag connects you to the things you care about most; Food, Travel, Comedy &amp; Culture.'
@@ -134,14 +135,16 @@ const description = 'The Brag connects you to the things you care about most; Fo
 		<Header />
 		<slot />
 		<Footer />
+		<!-- <NetworkMenu /> -->
 	</body>
 </html>
 <style is:global>
 	body {
-		/* background-image: url(https://tpc.googlesyndication.com/simgad/12886097960416197939?);
+		background-image: url(https://tpc.googlesyndication.com/simgad/4181986323464719320?);
 		background-repeat: no-repeat;
-		background-position: center 7rem; */
-		background-color: #eee;
+		background-position: center 5rem;
+		background-color: #fff;
+		background-attachment: fixed;
 	}
 
 	.video-record:after {
@@ -153,5 +156,9 @@ const description = 'The Brag connects you to the things you care about most; Fo
 		bottom: 0;
 		background: rgba(0,0,0,.5);
 		position: absolute;
+	}
+
+	.glide__bullet--active {
+		background: #1f1f1f;
 	}
 </style>

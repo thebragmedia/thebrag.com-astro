@@ -9,6 +9,7 @@ module.exports = {
 			white: '#FFFFFF',
 			light: '#79746b',
 			grey: '#e5e5e5',
+			yellow: '#fcfaf8'
 		},
 		extend: {
 			fontFamily: {

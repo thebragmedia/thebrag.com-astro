@@ -105,3 +105,55 @@ export async function getLatestVARAU() {
 
     return articles
 }
+
+export async function getLatestTD() {
+    const [ data, error ] = await get(import.meta.env.TD_LATEST_URL)
+
+    if (error) {
+        console.error(error)
+        return null
+    }
+
+    const articles = data.map(article => {
+        let category = article.yoast_head_json.schema['@graph'][0].articleSection
+            category = category.length > 1 ? category[1] : category[0]
+
+        return {
+            image: article.yoast_head_json.og_image[0].url,
+            title: article.title.rendered,
+            excerpt: article.yoast_head_json.description.split('.')[0] + '.',
+            category,
+            link: article.link,
+            brand_logo: 'https://images.thebrag.com/common/brands/tonedeaf.png',
+            'brand_link': 'https://tonedeaf.thebrag.com'
+        }
+    })
+
+    return articles
+}
+
+export async function getLatestTMN() {
+    const [ data, error ] = await get(import.meta.env.TMN_LATEST_URL)
+
+    if (error) {
+        console.error(error)
+        return null
+    }
+
+    const articles = data.map(article => {
+        let category = article.yoast_head_json.schema['@graph'][0].articleSection
+            category = category.length > 1 ? category[1] : category[0]
+
+        return {
+            image: article.yoast_head_json.og_image[0].url,
+            title: article.title.rendered,
+            excerpt: article.yoast_head_json.description.split('.')[0] + '.',
+            category,
+            link: article.link,
+            brand_logo: 'https://images.thebrag.com/common/brands/themusicnetwork.png',
+            'brand_link': 'https://themusicnetwork.com'
+        }
+    })
+
+    return articles
+}

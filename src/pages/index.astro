@@ -1,6 +1,6 @@
 ---
 // # libs
-import { getSpotlight, getLatest, getVotw, getRotw, getLatestRSAU, getLatestVARAU } from '@libs/api'
+import { getSpotlight, getLatest, getVotw, getRotw, getLatestRSAU, getLatestVARAU, getLatestTD, getLatestTMN } from '@libs/api'
 
 // # site layout
 import Layout from '@layouts/Layout.astro'
@@ -22,6 +22,8 @@ const rotw = await getRotw()
 const latest = await getLatest()
 const latestRSAU = await getLatestRSAU()
 const latestVARAU = await getLatestVARAU()
+const latestTD = await getLatestTD()
+const latestTMN = await getLatestTMN()
 
 ---
 <Layout>
@@ -43,14 +45,26 @@ const latestVARAU = await getLatestVARAU()
 			<Section 
 				articles={ latestRSAU }
 				brand_link="https://au.rollingstone.com"
-				brand_logo={ `${ import.meta.env.IMAGES_URL }/assets/images/RSAU_Primary.png` }
-				width={ 200 }
+				brand_logo={ `https://cdn-r2-2.thebrag.com/assets/images/RSAU_Primary.png` }
+				height={ 40 }
 			/>
 			<Section 
 				articles={ latestVARAU }
 				brand_link="https://au.variety.com"
 				brand_logo={ `${ import.meta.env.IMAGES_URL }/common/brands/au.variety-dark.png` }
-				width={ 150 }
+				height={ 50 }
+			/>
+			<Section 
+				articles={ latestTD }
+				brand_link="https://tonedeaf.thebrag.com"
+				brand_logo={ `${ import.meta.env.IMAGES_URL }/common/brands/tonedeaf.png` }
+				height={ 50 }
+			/>
+			<Section 
+				articles={ latestTMN }
+				brand_link="https://themusicnetwork.com"
+				brand_logo={ `${ import.meta.env.IMAGES_URL }/common/brands/themusicnetwork.png` }
+				height={ 50 }
 			/>
 		</div>
 	</main>

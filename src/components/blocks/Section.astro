@@ -1,10 +1,11 @@
 ---
 import Article from '@components/items/Article.astro'
+import ButtonLink from '@components/items/ButtonLink.astro'
+
 import Billboard from '@components/units/Billboard.astro'
 import Mrec from '@components/units/Mrec.astro'
-
 interface Props {
-    articles: {
+    articles: [{
         image: string
         title: string
         excerpt: string
@@ -12,38 +13,32 @@ interface Props {
         link: string
         brand_link?: string
         brand_logo?: string
-    }
+    }]
     brand_logo: string
     brand_link: string
+    height: number
 }
 
-const { articles, brand_logo, brand_link, width } = Astro.props
+const { articles, brand_logo, brand_link, height } = Astro.props
 ---
-<section class="bg-white">
-    <div class="p-4 pb-0 min-h-[15.625rem] w-full m-auto max-w-[62.5rem] flex justify-center">
+<section class="bg-yellow border-t-0 border-b border-b-grey py-8 px-4">
+    <div class="w-full m-auto mb-4">
         <Billboard />
     </div>
-</section>
-<section class="bg-white">
-    <div class="py-8 px-4">
-        <div class="flex justify-center">
-            <img src={ brand_logo } width={ width } >
+    <div class="flex justify-center mb-8">
+        <img src={ brand_logo } height={ height } style={ `height: ${ height }px` } />
+    </div>
+    <div class="sm:flex-grow overflow-hidden">
+        <div class="sm:grid sm:grid-cols-3 sm:gap-4">
+            {
+                articles.map(article => (
+                    <Article {...article} />
+                ))
+            }
+            <Mrec />
         </div>
-        <hr class="mt-4 mb-8 border-t-0 border-b-2 border-b-grey">
-        <div class="flex-grow overflow-hidden">
-            <div class="grid grid-cols-3 gap-4">
-                {
-                    articles.map((article: Article) => (
-                        <Article {...article} />
-                    ))
-                }
-                <Mrec />
-            </div>
-        </div>
-        <div class="text-center mt-4">
-            <a href={ brand_link } class="font-serif font-bold text-sm uppercase bg-white border-2 border-black px-4 py-2 rounded-[10rem] inline-block" target="_blank">
-                More Articles >
-            </a>
-        </div>
+    </div>
+    <div class="text-center mt-4">
+        <ButtonLink link={ brand_link } />
     </div>
 </section>
