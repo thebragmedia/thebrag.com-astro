@@ -12,7 +12,7 @@ import Otw from '@components/blocks/Otw.astro'
 import Section from '@components/blocks/Section.astro'
 
 // # components
-import Billboard from '@components/units/Billboard.astro'
+import FuseAd from '@components/units/FuseAd.astro'
 
 const spotlight = await getSpotlight()
 
@@ -27,45 +27,67 @@ const latestTMN = await getLatestTMN()
 
 ---
 <Layout>
-	<main class="mt-20">
-		<div class="z-10 w-full max-w-[62.5rem] m-auto">
-			<div class="p-4 min-h-[15.625rem] w-full m-auto max-w-[62.5rem] flex justify-center">
-				<Billboard />
-			</div>
-			<LatestNetwork 
-				articles={ spotlight }
-			/>
-			<Latest 
-				articles={ latest }
-			/>
-			<Otw 
-				votw={ votw }
-				rotw={ rotw }
-			/>
-			<Section 
-				articles={ latestRSAU }
-				brand_link="https://au.rollingstone.com"
-				brand_logo={ `https://cdn-r2-2.thebrag.com/assets/images/RSAU_Primary.png` }
-				height={ 40 }
-			/>
-			<Section 
-				articles={ latestVARAU }
-				brand_link="https://au.variety.com"
-				brand_logo={ `${ import.meta.env.IMAGES_URL }/common/brands/au.variety-dark.png` }
-				height={ 50 }
-			/>
-			<Section 
-				articles={ latestTD }
-				brand_link="https://tonedeaf.thebrag.com"
-				brand_logo={ `${ import.meta.env.IMAGES_URL }/common/brands/tonedeaf.png` }
-				height={ 50 }
-			/>
-			<Section 
-				articles={ latestTMN }
-				brand_link="https://themusicnetwork.com"
-				brand_logo={ `${ import.meta.env.IMAGES_URL }/common/brands/themusicnetwork.png` }
-				height={ 50 }
-			/>
+	<main class="sm:mt-20 z-10 w-full max-w-[62.5rem] m-auto relative">
+		<div class="bg-white sm:bg-transparent fixed sm:relative bottom-0 py-4 min-h-[3.125rem] sm:min-h-[15.625rem] w-full m-auto max-w-[62.5rem] flex justify-center z-50">
+			<FuseAd fuseId="22339066295" />
 		</div>
+		<LatestNetwork 
+			articles={ spotlight }
+		/>
+		<Latest 
+			articles={ latest }
+		/>
+		<Otw 
+			votw={ votw }
+			rotw={ rotw }
+		/>
+		<Section 
+			articles={ latestRSAU }
+			brand_link="https://au.rollingstone.com"
+			brand_logo={ `https://cdn-r2-2.thebrag.com/assets/images/RSAU_Primary.png` }
+			height={ 40 }
+			leaderboard="22339066301"
+			mrec="22339066289"
+		/>
+		<Section 
+			articles={ latestVARAU }
+			brand_link="https://au.variety.com"
+			brand_logo={ `${ import.meta.env.IMAGES_URL }/common/brands/au.variety-dark.png` }
+			height={ 50 }
+			leaderboard="22339066319"
+			mrec="22339226176"
+		/>
+		<Section 
+			articles={ latestTD }
+			brand_link="https://tonedeaf.thebrag.com"
+			brand_logo={ `${ import.meta.env.IMAGES_URL }/common/brands/tonedeaf.png` }
+			height={ 50 }
+			leaderboard="22339066322"
+			mrec="22339066292"
+		/>
+		<Section 
+			articles={ latestTMN }
+			brand_link="https://themusicnetwork.com"
+			brand_logo={ `${ import.meta.env.IMAGES_URL }/common/brands/themusicnetwork.png` }
+			height={ 50 }
+			leaderboard="22339066316"
+			mrec="22339066304"
+		/>
 	</main>
 </Layout>
+<div id="skin" class="hidden lg:block fixed top-20 left-1/2 -translate-x-1/2 z-0">
+	<FuseAd fuseId="22339066298" />
+</div>
+
+<!-- 
+'incontent_5' =>   '22339066313',
+'incontent_6' =>   '22339066325',
+'vrec_5' =>   '22339066307',
+'vrec_6' =>   '22339066310',
+-->
+
+<!-- background-image: url(https://tpc.googlesyndication.com/simgad/4181986323464719320?);
+background-repeat: no-repeat;
+background-position: center 5rem;
+background-color: #fff;
+background-attachment: fixed; -->

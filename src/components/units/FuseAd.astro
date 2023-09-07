@@ -1,0 +1,9 @@
+---
+interface Props {
+    fuseId: string
+    classes?: string
+}
+
+const { fuseId, classes } = Astro.props
+---
+<div data-fuse={ fuseId } class={ `fuse-ad${ classes ? ' ' + classes : ''  }` }></div>

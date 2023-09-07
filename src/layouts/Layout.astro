@@ -74,6 +74,8 @@ const description = 'The Brag connects you to the things you care about most; Fo
 
 		<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://thebrag.com/","url":"https://thebrag.com/","name":"The Brag | The Ultimate Newsletter Network","isPartOf":{"@id":"https://thebrag.com/#website"},"about":{"@id":"https://thebrag.com/#organization"},"datePublished":"2018-05-18T06:58:13+00:00","dateModified":"2020-12-03T02:40:16+00:00","description":"The Brag connects you to the things you care about most; Food, Travel, Comedy & Culture.","breadcrumb":{"@id":"https://thebrag.com/#breadcrumb"},"inLanguage":"en-AU","potentialAction":[{"@type":"ReadAction","target":["https://thebrag.com/"]}]},{"@type":"BreadcrumbList","@id":"https://thebrag.com/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home"}]},{"@type":"WebSite","@id":"https://thebrag.com/#website","url":"https://thebrag.com/","name":"The Brag","description":"Food, Pop Culture, Art and Gaming","publisher":{"@id":"https://thebrag.com/#organization"},"potentialAction":[{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://thebrag.com/?s={search_term_string}"},"query-input":"required name=search_term_string"}],"inLanguage":"en-AU"},{"@type":"Organization","@id":"https://thebrag.com/#organization","name":"The Brag","url":"https://thebrag.com/","logo":{"@type":"ImageObject","inLanguage":"en-AU","@id":"https://thebrag.com/#/schema/logo/image/","url":"https://images.thebrag.com/tb/uploads/2022/04/The-Brag_combo-mark-002.png","contentUrl":"https://images.thebrag.com/tb/uploads/2022/04/The-Brag_combo-mark-002.png","width":1466,"height":258,"caption":"The Brag"},"image":{"@id":"https://thebrag.com/#/schema/logo/image/"},"sameAs":["https://www.facebook.com/thebragmag","https://twitter.com/TheBrag","https://www.instagram.com/thebragmag/"]}]}</script>
 
+		<script async src="https://cdn.fuseplatform.net/publift/tags/2/2355/fuse.js?ver=2"></script>
+
 		<script>
 			const fusetag = window.fusetag || (window.fusetag = {
 				que: []
@@ -135,18 +137,10 @@ const description = 'The Brag connects you to the things you care about most; Fo
 		<Header />
 		<slot />
 		<Footer />
-		<!-- <NetworkMenu /> -->
+		<NetworkMenu />
 	</body>
 </html>
 <style is:global>
-	body {
-		background-image: url(https://tpc.googlesyndication.com/simgad/4181986323464719320?);
-		background-repeat: no-repeat;
-		background-position: center 5rem;
-		background-color: #fff;
-		background-attachment: fixed;
-	}
-
 	.video-record:after {
 		content: "";
 		display: block;
@@ -160,5 +154,14 @@ const description = 'The Brag connects you to the things you care about most; Fo
 
 	.glide__bullet--active {
 		background: #1f1f1f;
+	}
+
+	#skin, #skin-ad-container, #skin iframe, #skin-ad-container iframe {
+    	width: 1680px!important;
+    	height: 1200px!important;
+	}
+
+	.fuse-ad iframe {
+    	margin: 0 auto !important;
 	}
 </style>

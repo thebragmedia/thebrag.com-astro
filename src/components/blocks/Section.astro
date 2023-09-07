@@ -2,7 +2,7 @@
 import Article from '@components/items/Article.astro'
 import ButtonLink from '@components/items/ButtonLink.astro'
 
-import Billboard from '@components/units/Billboard.astro'
+import FuseAd from '@components/units/FuseAd.astro'
 import Mrec from '@components/units/Mrec.astro'
 interface Props {
     articles: [{
@@ -17,25 +17,25 @@ interface Props {
     brand_logo: string
     brand_link: string
     height: number
+    leaderboard: string
+    mrec: string
 }
 
-const { articles, brand_logo, brand_link, height } = Astro.props
+const { articles, brand_logo, brand_link, height, leaderboard, mrec } = Astro.props
 ---
 <section class="bg-yellow border-t-0 border-b border-b-grey py-8 px-4">
-    <div class="w-full m-auto mb-4">
-        <Billboard />
-    </div>
+    <FuseAd fuseId={ leaderboard } classes="mb-8 mx-auto text-center" />
     <div class="flex justify-center mb-8">
         <img src={ brand_logo } height={ height } style={ `height: ${ height }px` } />
     </div>
     <div class="sm:flex-grow overflow-hidden">
         <div class="sm:grid sm:grid-cols-3 sm:gap-4">
             {
-                articles.map(article => (
+                articles?.length > 0 && articles.map(article => (
                     <Article {...article} />
                 ))
             }
-            <Mrec />
+            <FuseAd fuseId={ mrec } />
         </div>
     </div>
     <div class="text-center mt-4">

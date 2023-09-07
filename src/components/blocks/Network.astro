@@ -1,8 +1,7 @@
-<div class="bg-primary top-0 z-20 w-full hidden sm:flex sm:fixed sm:h-6">
+<a href="#" id="network-header" class="bg-primary top-0 z-20 w-full flex fixed h-6">
     <div class="flex items-center justify-center w-full">
         <img src={ `${ import.meta.env.IMAGES_URL }/common/pubs/TBM_White.png` } alt="" class="h-6">
-        <span>
-            <!-- <img src={ `${ import.meta.env.CDN_URL }/icons/icon_arrow-down-tb.svg` } width="10" height="20" alt="▼"> -->
+        <div id="network-header-open">
             <svg
                 xmlns="http://www.w3.org/2000/svg"
                 width="12.000017"
@@ -35,6 +34,29 @@
                     </g>
                 </g>
             </svg>         
-        </span>
+        </div>
+        <div id="network-header-close" class="hidden">
+            <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-white">
+                <path fill="#ffffff" d="M284.3 245.1l110.9-110.9c7.8-7.8 7.8-20.5 0-28.3s-20.5-7.8-28.3 0L256 216.8 145.1 105.9c-7.8-7.8-20.5-7.8-28.3 0s-7.8 20.5 0 28.3l110.9 110.9-110.8 110.8c-7.8 7.8-7.8 20.5 0 28.3 3.9 3.9 9 5.9 14.1 5.9s10.2-2 14.1-5.9L256 273.3l110.9 110.9c3.9 3.9 9 5.9 14.1 5.9s10.2-2 14.1-5.9c7.8-7.8 7.8-20.5 0-28.3L284.3 245.1z"/>
+            </svg>
+        </div>
     </div>
-</div>
+</a>
+
+<script>
+    const networkHeader = document.getElementById('network-header')
+    const networkMenu = document.getElementById('network-menu')
+    const open = document.getElementById('network-header-open')
+    const close = document.getElementById('network-header-close')
+
+    networkHeader.addEventListener('click', e => {
+        e.preventDefault()
+
+        networkMenu.classList.toggle('hidden')
+        networkMenu.classList.toggle('h-full')
+        networkMenu.classList.toggle('transition-opacity')
+        networkMenu.classList.toggle('opacity-100')
+        open.classList.toggle('hidden')
+        close.classList.toggle('hidden')
+    })
+</script>

@@ -13,7 +13,7 @@ export async function getLatest() {
     const [ data, error ] = await get(import.meta.env.TB_LATEST_URL)
 
     if (error) {
-        console.error(error)
+        console.error(error.message, import.meta.env.TB_LATEST_URL)
         return null
     }
 
@@ -24,7 +24,7 @@ export async function getSpotlight() {
     const [ data, error ] = await get(import.meta.env.TB_LATEST_NETWORK_URL)
 
     if (error) {
-        console.error(error)
+        console.error(error.message, import.meta.env.TB_LATEST_NETWORK_URL)
         return null
     }
 
@@ -36,7 +36,7 @@ export async function getVotw() {
     const [ data, error ] = await get(import.meta.env.TB_VOTW_URL)
 
     if (error) {
-        console.error(error)
+        console.error(error.message, import.meta.env.TB_VOTW_URL)
         return null
     }
 
@@ -47,7 +47,7 @@ export async function getRotw() {
     const [ data, error ] = await get(import.meta.env.TB_ROTW_URL)
 
     if (error) {
-        console.error(error)
+        console.error(error.message, import.meta.env.TB_ROTW_URL)
         return null
     }
 
@@ -58,7 +58,7 @@ export async function getLatestRSAU() {
     const [ data, error ] = await get(import.meta.env.RS_LATEST_URL)
 
     if (error) {
-        console.error(error)
+        console.error(error.message, import.meta.env.RS_LATEST_URL)
         return null
     }
 
@@ -84,8 +84,8 @@ export async function getLatestVARAU() {
     const [ data, error ] = await get(import.meta.env.VAR_LATEST_URL)
 
     if (error) {
-        console.error(error)
-        return null
+        console.error(error.message, import.meta.env.VAR_LATEST_URL)
+        return []
     }
 
     const articles = data.map(article => {
@@ -110,7 +110,7 @@ export async function getLatestTD() {
     const [ data, error ] = await get(import.meta.env.TD_LATEST_URL)
 
     if (error) {
-        console.error(error)
+        console.error(error.message, import.meta.env.TD_LATEST_URL)
         return null
     }
 
@@ -136,7 +136,7 @@ export async function getLatestTMN() {
     const [ data, error ] = await get(import.meta.env.TMN_LATEST_URL)
 
     if (error) {
-        console.error(error)
+        console.error(error.message, import.meta.env.TMN_LATEST_URL)
         return null
     }
 

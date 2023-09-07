@@ -37,11 +37,11 @@ const { articles } = Astro.props
                     }
                 </div>
             </div>
-            <div class="glide__arrows w-full justify-between items-center absolute left-0 top-1/2 hidden sm:flex" data-glide-el="controls">
-                <a class="glide__arrow glide__arrow--left cursor-pointer" data-glide-dir="<">
+            <div class="glide__arrows w-full justify-between absolute left-0 top-0 hidden sm:flex h-full" data-glide-el="controls">
+                <a class="glide__arrow glide__arrow--left cursor-pointer flex h-full" data-glide-dir="<">
                     <img src={ `${ import.meta.env.IMAGES_URL }/tb/icons/arrow.svg` } width="25" height="25" />
                 </a>
-                <a class="glide__arrow glide__arrow--right cursor-pointer" data-glide-dir=">">
+                <a class="glide__arrow glide__arrow--right cursor-pointer h-full flex" data-glide-dir=">">
                     <img src={ `${ import.meta.env.IMAGES_URL }/tb/icons/arrow.svg` } width="25" height="25" class=" rotate-180" />
                 </a>
             </div>

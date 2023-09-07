@@ -15,7 +15,7 @@ interface Props {
 
 const { articles } = Astro.props
 ---
-<section class="overflow-hidden bg-black pt-8 pb-10 px-4 rounded-t-md">
+<section class="hidden sm:block overflow-hidden bg-black pt-8 pb-10 px-4 rounded-t-md">
     <div class="flex font-serif mb-4 italic font-thin items-center justify-center">
         <div class="text-white text-xs mr-1">Must read on</div>
         <img src={ `${ import.meta.env.IMAGES_URL }/common/pubs/TBM_White.png` } width="150px" alt="">

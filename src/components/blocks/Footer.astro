@@ -5,7 +5,7 @@
             <div>
                 <a href="https://thebrag.com/" class="block sm:flex sm:items-center sm:justify-end mb-4">
                     <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 justify-end items-center">
-                        <img src="https://the-brag.vercel.app/_astro/bragheader.7265cc61.png" class="h-15 w-[50%] sm:h-47px" alt="brag logo">
+                        <img src={ import.meta.env.LOGO } class="h-15 w-[50%] sm:h-47px" alt="brag logo">
                     </div>
                 </a>
                 <nav>
@@ -151,3 +151,274 @@
         </ul>
     </nav>
 </footer>
+<section class="fixed w-full bg-black h-14 z-20 flex items-center top-6 p-2 sm:hidden justify-between">
+    <div class="flex justify-center items-center">
+        <button id="menu-button">
+            <svg id="open" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white">
+                <path 
+                    d="M22 12c0 .6-.4 1-1 1H3c-.6 0-1-.4-1-1s.4-1 1-1h18c.6 0 1 .4 1 1zM3 7h18c.6 0 1-.4 1-1s-.4-1-1-1H3c-.6 0-1 .4-1 1s.4 1 1 1zM21 17H3c-.6 0-1 .4-1 1s.4 1 1 1h18c.6 0 1-.4 1-1s-.4-1-1-1z" fill="currentColor" />
+                />
+            </svg>
+            <svg id="close" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white hidden">
+                <path fill="#ffffff" d="M284.3 245.1l110.9-110.9c7.8-7.8 7.8-20.5 0-28.3s-20.5-7.8-28.3 0L256 216.8 145.1 105.9c-7.8-7.8-20.5-7.8-28.3 0s-7.8 20.5 0 28.3l110.9 110.9-110.8 110.8c-7.8 7.8-7.8 20.5 0 28.3 3.9 3.9 9 5.9 14.1 5.9s10.2-2 14.1-5.9L256 273.3l110.9 110.9c3.9 3.9 9 5.9 14.1 5.9s10.2-2 14.1-5.9c7.8-7.8 7.8-20.5 0-28.3L284.3 245.1z"/>
+            </svg>
+        </button>
+        <a id="menu-logo" href="/" class="w-48 ml-3 block">
+            <img src={ import.meta.env.LOGO } alt="" class="h-8">
+        </a>
+    </div>
+    <div id="menu-options" class="flex items-center justify-center relative">
+        <button class="search">
+            <svg
+                class="h-6 w-6 text-white"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 18 18"
+            >
+                <path
+                    fill="currentColor"
+                    d="M 15.445,13.366 11.666,9.5870003 c 0.57,-0.935 0.898,-2.035 0.898,-3.21 C 12.564,2.9600003 9.603,2.7067289e-7 6.186,2.7067289e-7 2.769,-9.9972933e-4 0,2.7690003 0,6.1860003 0,9.6020003 2.961,12.563 6.377,12.563 c 1.137,0 2.2,-0.309 3.115,-0.844 l 3.799,3.801 c 0.372,0.371 0.975,0.371 1.346,0 l 0.943,-0.943 c 0.371,-0.371 0.236,-0.84 -0.135,-1.211 z M 1.904,6.1860003 c 0,-2.366 1.917,-4.283 4.282,-4.283 2.366,0 4.474,2.107 4.474,4.474 C 10.66,8.7420003 8.742,10.66 6.377,10.66 4.011,10.659 1.904,8.5510003 1.904,6.1860003 Z"
+                    id="path82" 
+                />
+            </svg>
+        </button>
+    </div>
+    <a href="https://thebrag.com/wp-login.php?redirect_to=https%3A%2F%2Fthebrag.com" class="hover:text-primary text-white text-xs font-bold uppercase font-serif">
+        Login / Signup
+    </a>
+</section>
+<div id="top-search-wrap" class="hidden fixed top-20 right-0 left-0 mx-auto z-10 bg-white w-full p-1 border-b border-dark">
+    <form role="search" method="get" id="searchform" class="flex justify-center items-center max-w-[60.625rem] mx-auto" action="https://thebrag.com/">
+        <div id="close-input" class="p-2 m-auto cursor-pointer">
+            <img src="https://cdn.thebrag.com/icons/cross-dark.svg" width="16" height="16" alt="<" class="w-2 h-2" />
+        </div>
+        <div class="flex-1">
+            <input type="text" name="s" class="w-full p-2 text-black" placeholder="Search..." autocomplete="off" aria-label="Search" />
+        </div>
+        <button type="submit" class="bg-white p-1" aria-label="Search" style="">
+            <img src="https://cdn.thebrag.com/icons/magnifying-glass-dark.svg" width="22" height="22">
+        </button>
+    </form>
+</div>
+<div id="menu" class="hidden w-full h-screen fixed bg-black top-20 z-20">
+    <nav class="max-w-[60.625rem] w-full mx-auto">
+        <ul class="text-white font-serif text-xs uppercase items-center justify-evenly">
+            <li class="p-4 border-b border-light">
+                <a class="hover:text-primary" href="/podcasts">
+                    Podcasts
+                </a>
+            </li>
+            <li class="p-4 border-b border-light">
+                <a class="hover:text-primary" href="/galleries">
+                    Galleries
+                </a>
+            </li>
+            <li class="p-4 border-b border-light">
+                <a class="hover:text-primary" href="https://au.rollingstone.com">
+                    Rolling Stone
+                </a>
+            </li>
+            <li class="p-4 border-b border-light">
+                <a class="hover:text-primary" href="https://au.variety.com">
+                    Variety
+                </a>
+            </li>
+            <li class="p-4 border-b border-light">
+                <a class="hover:text-primary" href="https://tonedeaf.thebrag.com">
+                    Tone Deaf
+                </a>
+            </li>
+            <li class="p-4 border-b border-light">
+                <a class="hover:text-primary" href="https://themusicnetwork.com">
+                    The Music Network
+                </a>
+            </li>
+        </ul>
+    </nav>
+    <section class="bg-black text-white py-6 px-6 sm:py-12">
+        <div class="w-full m-auto max-w-[62.5rem] sm:flex sm:gap-8 justify-center mb-8">
+            <div class="sm:flex sm:flex-col sm:gap-4">
+                <div>
+                    <a href="https://thebrag.com/" class="block sm:flex sm:items-center sm:justify-end mb-4">
+                        <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 justify-end items-center">
+                            <img src={ import.meta.env.LOGO } class="h-15 w-[50%] sm:h-47px" alt="brag logo">
+                        </div>
+                    </a>
+                    <nav>
+                        <ul class="flex flex-col items-center sm:items-end p-0 mb-4 sm:mb-0">
+                            <li class="px-1 m-1">
+                                <a href="https://thebrag.media/" target="_blank" rel="noreferrer" class="block font-serif font-bold text-sm hover:text-primary">Advertise</a>
+                            </li>
+                            <li class="px-1 m-1">
+                                <a target="_blank" rel="noopener" href="https://thebrag.media/submit-a-tip/" class="block font-serif font-bold text-sm hover:text-primary">Submit Tip</a>
+                            </li>
+                            <li class="px-1 m-1">
+                                <a target="_blank" rel="noopener" href="https://thebrag.media/how-to-submit-an-op-ed-essay/" class="block font-serif font-bold text-sm hover:text-primary">Submit Op-Ed</a>
+                            </li>
+                            <li class="px-1 m-1">
+                                <a target="_blank" rel="noopener" href="https://thebrag.media/submit/" class="block font-serif font-bold text-sm hover:text-primary">Submit Video</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+            <div>
+                <div class="mb-4 text-lg font-serif font-bold">Pick your niche. Follow the topics you want.</div>
+                <div>
+                    <div>
+                        <a href="https://thebrag.com/observer/comedian/">
+                            <button class="rounded-full hover:text-primary text-white text-sm font-serif px-1 m-1">
+                                <span class="plus">+ </span>
+                                Comedians
+                            </button>
+                        </a>
+                        <a href="https://thebrag.com/observer/potts-point/">
+                             <button class="rounded-full hover:text-primary text-white text-sm font-serif px-1 m-1">
+                                <span class="plus">+ </span>
+                                Potts Point
+                            </button>
+                        </a>
+                        <a href="https://thebrag.com/observer/food-drink/">
+                             <button class="rounded-full hover:text-primary text-white text-sm font-serif px-1 m-1">
+                                <span class="plus">+ </span>
+                                Food &amp; Drink
+                            </button>
+                        </a>
+                        <a href="https://thebrag.com/observer/christianhull/">
+                             <button class="rounded-full hover:text-primary text-white text-sm font-serif px-1 m-1">
+                                <span class="plus">+ </span>
+                                Leave Christian Alone!
+                            </button>
+                        </a>
+                        <a href="https://thebrag.com/observer/gaming/">
+                             <button class="rounded-full hover:text-primary text-white text-sm font-serif px-1 m-1">
+                                <span class="plus">+ </span>
+                                Gaming
+                            </button>
+                        </a>
+                        <a href="https://thebrag.com/observer/film-tv/">
+                             <button class="rounded-full hover:text-primary text-white text-sm font-serif px-1 m-1">
+                                <span class="plus">+ </span>
+                                Film &amp; TV
+                            </button>
+                        </a>
+                        <a href="https://thebrag.com/observer/dad/">
+                             <button class="rounded-full hover:text-primary text-white text-sm font-serif px-1 m-1">
+                                <span class="plus">+ </span>
+                                The Dad
+                            </button>
+                        </a>
+                        <a href="https://thebrag.com/observer/tech/">
+                             <button class="rounded-full hover:text-primary text-white text-sm font-serif px-1 m-1">
+                                <span class="plus">+ </span>
+                                Tech
+                            </button>
+                        </a>
+                        <a href="https://thebrag.com/observer/money/">
+                             <button class="rounded-full hover:text-primary text-white text-sm font-serif px-1 m-1">
+                                <span class="plus">+ </span>
+                                Money
+                            </button>
+                        </a>
+                        <a href="https://thebrag.com/observer/fashion-beauty/">
+                             <button class="rounded-full hover:text-primary text-white text-sm font-serif px-1 m-1">
+                                <span class="plus">+ </span>
+                                Fashion &amp; Beauty
+                            </button>
+                        </a>
+                        <a href="https://thebrag.com/observer/health-wellness/">
+                             <button class="rounded-full hover:text-primary text-white text-sm font-serif px-1 m-1">
+                                <span class="plus">+ </span>
+                                Health &amp; Wellness
+                            </button>
+                        </a>
+                        <a href="https://thebrag.com/observer/travel/">
+                             <button class="rounded-full hover:text-primary text-white text-sm font-serif px-1 m-1">
+                                <span class="plus">+ </span>
+                                Travel
+                            </button>
+                        </a>
+                        <a href="https://thebrag.com/observer/vegan/">
+                             <button class="rounded-full hover:text-primary text-white text-sm font-serif px-1 m-1">
+                                <span class="plus">+ </span>
+                                Vegan
+                            </button>
+                        </a>
+                        <a href="https://thebrag.com/observer/rock-climbing/">
+                             <button class="rounded-full hover:text-primary text-white text-sm font-serif px-1 m-1">
+                                <span class="plus">+ </span>
+                                Rock Climbing
+                            </button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="flex justify-evenly items-center w-80 mb-8 m-auto">
+            <a href="https://www.facebook.com/thebragmag" target="_blank" rel="noreferrer" class="w-6 h-6">
+                <img src={ `${ import.meta.env.CDN_URL }/icons/facebook.svg` } alt="Facebook" title="Facebook">
+            </a>
+            <a href="https://twitter.com/TheBrag" target="_blank" rel="noreferrer" class="w-6 h-6">
+                <img src={ `${ import.meta.env.CDN_URL }/icons/twitter.svg` } alt="Twitter" title="Twitter"></a> 
+            <a href="https://www.instagram.com/thebragmag/" target="_blank" rel="noreferrer" class="w-6 h-6">
+                <img src={ `${ import.meta.env.CDN_URL }/icons/instagram.svg` } alt="Instagram" title="Instagram">
+            </a>
+            <a href="https://www.youtube.com/channel/UCcZMmtU74qKN_w4Dd8ZkV6g" target="_blank" rel="noreferrer" class="w-6 h-6">
+                <img src={ `${ import.meta.env.CDN_URL }/icons/youtube.svg` } alt="YouTube" title="YouTube">
+            </a>
+            <a href="https://thebrag.com/observer/" target="_blank" rel="noreferrer" class="w-6 h-6">
+                <img src={ `${ import.meta.env.CDN_URL }/icons/icon_mail.svg` } alt="Observer" title="Observer">
+            </a>
+        </div>
+        <nav>
+            <ul class="flex flex-col sm:flex-row sm:justify-center items-center p-0">
+                <li class="px-1 m-1">
+                    <a href="https://thebrag.media/terms-and-conditions/" target="_blank" rel="noreferrer" class="block font-serif font-thin mr-4 text-sm">Competition Ts &amp; Cs</a>
+                </li>
+                <li class="px-1 m-1">
+                    <a href="https://thebrag.com/media/editorial-code/" target="_blank" rel="noreferrer"  class="block font-serif font-thin mr-4 text-sm">Editorial code</a>
+                </li>
+                <li class="px-1 m-1">
+                    <a href="https://thebrag.com/media/terms-of-use/" target="_blank" rel="noreferrer"  class="block font-serif font-thin mr-4 text-sm">Terms of use</a>
+                </li>
+                <li class="px-1 m-1">
+                    <a href="https://thebrag.media/privacy-policy/" target="_blank" rel="noreferrer"  class="block font-serif font-thin mr-4 text-sm">Privacy</a>
+                </li>
+            </ul>
+        </nav>
+    </section>
+</div>
+<script>
+    const menuButton = document.getElementById('menu-button')
+    const menu = document.getElementById('menu')
+    const open = document.getElementById('open')
+    const close = document.getElementById('close')
+    const search = document.querySelectorAll('.search')
+    const topSearchWrap = document.getElementById('top-search-wrap')
+    const closeInput = document.getElementById('close-input')
+    const menuLogo = document.getElementById('menu-logo')
+    const menuOptions = document.getElementById('menu-options')
+
+    search?.forEach(ele => {
+        ele?.addEventListener('click', e => {
+            e.preventDefault()
+
+            topSearchWrap?.classList.toggle('hidden')
+        })
+    })
+
+    closeInput?.addEventListener('click', e => {
+        e.preventDefault()
+
+        topSearchWrap?.classList.toggle('hidden')
+    })
+
+    menuButton?.addEventListener('click', e => {
+        e.preventDefault()
+
+        menuOptions?.classList.toggle('hidden')
+        menuLogo?.classList.toggle('hidden')
+        menu?.classList.toggle('hidden')
+        open?.classList.toggle('hidden')
+        close?.classList.toggle('hidden')
+    })
+</script>
