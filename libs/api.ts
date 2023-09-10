@@ -9,35 +9,34 @@ export async function get( url ) {
     }
 }
 
-export async function getLatest() {
-    const [ data, error ] = await get(import.meta.env.TB_LATEST_URL)
+export async function getNetworkSpotlight() {
+    const [ data, error ] = await get(import.meta.env.TB_NETWORK_SPOTLIGHT_URL)
 
     if (error) {
-        console.error(error.message, import.meta.env.TB_LATEST_URL)
-        return null
+        console.error(error.message, import.meta.env.TB_NETWORK_SPOTLIGHT_URL)
+        return []
     }
 
     return data
 }
 
-export async function getSpotlight() {
-    const [ data, error ] = await get(import.meta.env.TB_LATEST_NETWORK_URL)
+export async function getNetworkMustRead() {
+    const [ data, error ] = await get(import.meta.env.TB_NETWORK_MUST_READ_URL)
 
     if (error) {
-        console.error(error.message, import.meta.env.TB_LATEST_NETWORK_URL)
-        return null
+        console.error(error.message, import.meta.env.TB_NETWORK_MUST_READ_URL)
+        return []
     }
 
     return data
 }
-
 
 export async function getVotw() {
     const [ data, error ] = await get(import.meta.env.TB_VOTW_URL)
 
     if (error) {
         console.error(error.message, import.meta.env.TB_VOTW_URL)
-        return null
+        return []
     }
 
     return data
@@ -48,10 +47,36 @@ export async function getRotw() {
 
     if (error) {
         console.error(error.message, import.meta.env.TB_ROTW_URL)
-        return null
+        return []
     }
 
     return data
+}
+
+export async function getLatestTB() {
+    const [ data, error ] = await get(import.meta.env.RS_LATEST_URL)
+
+    if (error) {
+        console.error(error.message, import.meta.env.RS_LATEST_URL)
+        return []
+    }
+
+    const articles = data.map(article => {
+        let category = article.yoast_head_json.schema['@graph'][0].articleSection
+            category = category.length > 1 ? category[1] : category[0]
+
+        return {
+            image: article.yoast_head_json.og_image[0].url,
+            title: article.title.rendered,
+            excerpt: article.yoast_head_json.description.split('.')[0] + '.',
+            category,
+            link: article.link,
+            brand_logo: 'https://images.thebrag.com/common/brands/au.rollingstone.png',
+            'brand_link': 'https://au.rollingstone.com'
+        }
+    })
+
+    return articles
 }
 
 export async function getLatestRSAU() {
@@ -59,7 +84,7 @@ export async function getLatestRSAU() {
 
     if (error) {
         console.error(error.message, import.meta.env.RS_LATEST_URL)
-        return null
+        return []
     }
 
     const articles = data.map(article => {
@@ -111,7 +136,7 @@ export async function getLatestTD() {
 
     if (error) {
         console.error(error.message, import.meta.env.TD_LATEST_URL)
-        return null
+        return []
     }
 
     const articles = data.map(article => {
@@ -137,7 +162,7 @@ export async function getLatestTMN() {
 
     if (error) {
         console.error(error.message, import.meta.env.TMN_LATEST_URL)
-        return null
+        return []
     }
 
     const articles = data.map(article => {

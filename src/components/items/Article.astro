@@ -1,19 +1,38 @@
 ---
-const { category, image, title, excerpt, link } = Astro.props
+let { category, image, title, excerpt, link, brand_logo_light, brand_logo_dark, brand_logo_height, show_brand_logo, theme } = Astro.props
+
+if(theme == 'dark') {
+    var brand_logo = brand_logo_dark
+} else {
+    var brand_logo = brand_logo_light
+}
+
 ---
 <a href={ link } class="flex w-full flex-col sm:block mb-8" target="_blank">
     <div class="overflow-hidden sm:flex h-36 mb-4">
-        <figure class="relative w-full max-h-36">
+        <figure class="relative w-full max-h-36 rounded overflow-hidden">
             <img 
                 src={ image }
                 class=""
             />
         </figure>
     </div>
-    <span 
-        set:html={ category }
-        class="uppercase mb-1 text-light font-serif font-medium text-sm sm:px-4 whitespace-normal"
-    />
+    {
+        show_brand_logo &&
+        <div class="mb-1 sm:px-4">
+            <img 
+                src={ brand_logo }
+                class="inline-block"
+                style={ `height: ${ brand_logo_height ? brand_logo_height : '1.25rem' }` }
+            />
+        </div>
+    }
+    { category &&
+        <span 
+            set:html={ category }
+            class="uppercase mb-1 text-light font-serif font-medium text-sm sm:px-4 whitespace-normal"
+        />
+    }
     <h2 
         set:html={ title }
         class="text-black font-serif font-bold text-base sm:px-4 mb-2 whitespace-normal"

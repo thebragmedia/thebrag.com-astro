@@ -1,4 +1,4 @@
-<a href="#" id="network-header" class="bg-primary top-0 z-20 w-full flex fixed h-6">
+<a href="#" id="network-header" class="bg-primary top-0 z-50 w-full flex fixed h-6">
     <div class="flex items-center justify-center w-full">
         <img src={ `${ import.meta.env.IMAGES_URL }/common/pubs/TBM_White.png` } alt="" class="h-6">
         <div id="network-header-open">
@@ -48,15 +48,18 @@
     const networkMenu = document.getElementById('network-menu')
     const open = document.getElementById('network-header-open')
     const close = document.getElementById('network-header-close')
+    const bbody = document.getElementsByTagName('body')[0]
 
-    networkHeader.addEventListener('click', e => {
+    networkHeader?.addEventListener('click', e => {
         e.preventDefault()
 
-        networkMenu.classList.toggle('hidden')
-        networkMenu.classList.toggle('h-full')
-        networkMenu.classList.toggle('transition-opacity')
-        networkMenu.classList.toggle('opacity-100')
-        open.classList.toggle('hidden')
-        close.classList.toggle('hidden')
+        networkMenu?.classList.toggle('hidden')
+        networkMenu?.classList.toggle('h-full')
+        networkMenu?.classList.toggle('transition-opacity')
+        networkMenu?.classList.toggle('opacity-100')
+        bbody.classList.toggle('overflow-hidden')
+        bbody.classList.toggle('scrollbar-hidden')
+        open?.classList.toggle('hidden')
+        close?.classList.toggle('hidden')
     })
 </script>

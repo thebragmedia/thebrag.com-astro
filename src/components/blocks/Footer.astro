@@ -199,19 +199,9 @@
         </button>
     </form>
 </div>
-<div id="menu" class="hidden w-full h-screen fixed bg-black top-20 z-20">
+<div id="menu" class="hidden w-full h-screen fixed bg-black top-20 z-20 overflow-y-scroll overflow-x-hidden">
     <nav class="max-w-[60.625rem] w-full mx-auto">
         <ul class="text-white font-serif text-xs uppercase items-center justify-evenly">
-            <li class="p-4 border-b border-light">
-                <a class="hover:text-primary" href="/podcasts">
-                    Podcasts
-                </a>
-            </li>
-            <li class="p-4 border-b border-light">
-                <a class="hover:text-primary" href="/galleries">
-                    Galleries
-                </a>
-            </li>
             <li class="p-4 border-b border-light">
                 <a class="hover:text-primary" href="https://au.rollingstone.com">
                     Rolling Stone
@@ -397,6 +387,7 @@
     const closeInput = document.getElementById('close-input')
     const menuLogo = document.getElementById('menu-logo')
     const menuOptions = document.getElementById('menu-options')
+    const bbody = document.getElementsByTagName('body')[0]
 
     search?.forEach(ele => {
         ele?.addEventListener('click', e => {
@@ -409,11 +400,17 @@
     closeInput?.addEventListener('click', e => {
         e.preventDefault()
 
+        bbody.classList.toggle('overflow-hidden')
+        bbody.classList.toggle('scrollbar-hidden')
+
         topSearchWrap?.classList.toggle('hidden')
     })
 
     menuButton?.addEventListener('click', e => {
         e.preventDefault()
+
+        bbody.classList.toggle('overflow-hidden')
+        bbody.classList.toggle('scrollbar-hidden')
 
         menuOptions?.classList.toggle('hidden')
         menuLogo?.classList.toggle('hidden')

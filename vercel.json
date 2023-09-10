@@ -1,8 +1,8 @@
 {
     "rewrites": [
       {
-        "source": "/blog",
-        "destination": "https://tonedeaf.thebrag.com"
+        "source": "/:match/",
+        "destination": "https://thebrag.com/:match/"
       }
     ]
   }

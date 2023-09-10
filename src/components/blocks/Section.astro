@@ -23,11 +23,22 @@ interface Props {
 
 const { articles, brand_logo, brand_link, height, leaderboard, mrec } = Astro.props
 ---
-<section class="bg-yellow border-t-0 border-b border-b-grey py-8 px-4">
+<section class="bg-yellow py-8 px-4">
     <FuseAd fuseId={ leaderboard } classes="mb-8 mx-auto text-center" />
-    <div class="flex justify-center mb-8">
-        <img src={ brand_logo } height={ height } style={ `height: ${ height }px` } />
+    <div class="flex mb-4 ml-4 items-center justify-start">
+        <div class="text-black text-xs mr-2 font-serif italic">More from</div>
+        <img src={ brand_logo } height={ height } style={ `height: ${ height }px` } class="mr-2" />
+        <svg xmlns="http://www.w3.org/2000/svg" class="-rotate-90" width="12.000017" height="10.003227" viewBox="0 0 12.000017 10.003227" version="1.1" id="svg849">
+            <g id="Group_318" data-name="Group 318" transform="translate(-466.54698,-32.48689)">
+                <g id="Iconly_Bold_Arrow_-_Down_2" data-name="Iconly/Bold/Arrow - Down 2" transform="translate(460.547,25.49)">
+                    <g id="Arrow_-_Down_2" data-name="Arrow - Down 2" transform="translate(6,7)">
+                        <path id="Arrow_-_Down_2-2" data-name="Arrow - Down 2" d="M 4.869,9.631 C 4.811,9.574 4.563,9.361 4.359,9.162 A 21.69,21.69 0 0 1 0.335,3.362 4.617,4.617 0 0 1 0,2.188 1.933,1.933 0 0 1 0.218,1.288 1.874,1.874 0 0 1 1.122,0.5 9.84,9.84 0 0 1 2.186,0.242 23.979,23.979 0 0 1 5.992,0 27.724,27.724 0 0 1 9.681,0.213 8.495,8.495 0 0 1 11.008,0.554 1.785,1.785 0 0 1 12,2.132 V 2.189 A 4.879,4.879 0 0 1 11.591,3.51 21.69,21.69 0 0 1 7.625,9.177 5.66,5.66 0 0 1 7.071,9.659 1.783,1.783 0 0 1 6.007,10 1.875,1.875 0 0 1 4.869,9.631" fill="#000"></path>
+                    </g>
+                </g>
+            </g>
+        </svg>
     </div>
+    <div class="order-t-0 border-b border-b-grey mb-4"></div>
     <div class="sm:flex-grow overflow-hidden">
         <div class="sm:grid sm:grid-cols-3 sm:gap-4">
             {

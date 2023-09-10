@@ -1,6 +1,6 @@
 ---
 // # libs
-import { getSpotlight, getLatest, getVotw, getRotw, getLatestRSAU, getLatestVARAU, getLatestTD, getLatestTMN } from '@libs/api'
+import { getNetworkSpotlight, getNetworkMustRead, getVotw, getRotw, getLatestTB, getLatestRSAU, getLatestVARAU, getLatestTD, getLatestTMN } from '@libs/api'
 
 // # site layout
 import Layout from '@layouts/Layout.astro'
@@ -14,12 +14,13 @@ import Section from '@components/blocks/Section.astro'
 // # components
 import FuseAd from '@components/units/FuseAd.astro'
 
-const spotlight = await getSpotlight()
+const networkSpotlight = await getNetworkSpotlight()
+const networkMustRead = await getNetworkMustRead()
 
 const votw = await getVotw()
 const rotw = await getRotw()
 
-const latest = await getLatest()
+const latestTB = await getLatestTB()
 const latestRSAU = await getLatestRSAU()
 const latestVARAU = await getLatestVARAU()
 const latestTD = await getLatestTD()
@@ -32,46 +33,54 @@ const latestTMN = await getLatestTMN()
 			<FuseAd fuseId="22339066295" />
 		</div>
 		<LatestNetwork 
-			articles={ spotlight }
+			articles={ networkSpotlight }
 		/>
 		<Latest 
-			articles={ latest }
+			articles={ networkMustRead }
 		/>
 		<Otw 
 			votw={ votw }
 			rotw={ rotw }
 		/>
 		<Section 
+			articles={ latestTB }
+			brand_link="https://thebrag.com"
+			brand_logo={ `${ import.meta.env.LOGOS_URL }/thebrag-dark.png` }
+			height={ 30 }
+			leaderboard="22339066301"
+			mrec="22339226176"
+		/>
+		<Section 
 			articles={ latestRSAU }
 			brand_link="https://au.rollingstone.com"
-			brand_logo={ `https://cdn-r2-2.thebrag.com/assets/images/RSAU_Primary.png` }
-			height={ 40 }
-			leaderboard="22339066301"
-			mrec="22339066289"
+			brand_logo={ `${ import.meta.env.LOGOS_URL }/au.rollingstone-dark.png` }
+			height={ 30 }
+			leaderboard="22339066319"
+			mrec="22339066292"
 		/>
 		<Section 
 			articles={ latestVARAU }
 			brand_link="https://au.variety.com"
-			brand_logo={ `${ import.meta.env.IMAGES_URL }/common/brands/au.variety-dark.png` }
-			height={ 50 }
-			leaderboard="22339066319"
-			mrec="22339226176"
+			brand_logo={ `${ import.meta.env.LOGOS_URL }/au.variety-dark.png` }
+			height={ 40 }
+			leaderboard="22339066322"
+			mrec="22339066304"
 		/>
 		<Section 
 			articles={ latestTD }
 			brand_link="https://tonedeaf.thebrag.com"
-			brand_logo={ `${ import.meta.env.IMAGES_URL }/common/brands/tonedeaf.png` }
-			height={ 50 }
-			leaderboard="22339066322"
-			mrec="22339066292"
+			brand_logo={ `${ import.meta.env.LOGOS_URL }/tonedeaf-dark.png` }
+			height={ 40 }
+			leaderboard="22339066316"
+			mrec="22339066307"
 		/>
 		<Section 
 			articles={ latestTMN }
 			brand_link="https://themusicnetwork.com"
-			brand_logo={ `${ import.meta.env.IMAGES_URL }/common/brands/themusicnetwork.png` }
-			height={ 50 }
-			leaderboard="22339066316"
-			mrec="22339066304"
+			brand_logo={ `${ import.meta.env.LOGOS_URL }/themusicnetwork-dark.png` }
+			height={ 45 }
+			leaderboard="22339066313"
+			mrec="22339066310"
 		/>
 	</main>
 </Layout>
@@ -80,14 +89,6 @@ const latestTMN = await getLatestTMN()
 </div>
 
 <!-- 
-'incontent_5' =>   '22339066313',
 'incontent_6' =>   '22339066325',
-'vrec_5' =>   '22339066307',
-'vrec_6' =>   '22339066310',
+'vrec_6' =>   '',
 -->
-
-<!-- background-image: url(https://tpc.googlesyndication.com/simgad/4181986323464719320?);
-background-repeat: no-repeat;
-background-position: center 5rem;
-background-color: #fff;
-background-attachment: fixed; -->
