@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets'
 
-let { category, image, title, excerpt, link, brand_logo_light, brand_logo_dark, brand_logo_height, show_brand_logo, theme } = Astro.props
+let { category, image, title, excerpt, link, brand_logo_light, brand_logo_dark, brand_logo_height, show_brand_logo, theme, brand_link } = Astro.props
 
 if(theme == 'dark') {
     var brand_logo = brand_logo_dark
@@ -19,7 +19,7 @@ if(theme == 'dark') {
                 src={ image }
                 alt={ `Image for ${title}` }
                 loading="lazy"
-                class="aspect-video"
+                class={ brand_link === 'https://www.indiewire.com' ? 'aspect-video' : '' }
             />
         </figure>
     </div>
