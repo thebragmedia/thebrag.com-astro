@@ -13,6 +13,14 @@ module.exports = {
 			transparent: 'transparent'
 		},
 		extend: {
+			gridTemplateColumns: {
+				'spotlight': '1fr 1.25rem 1fr',
+				'spotlight-md': '2fr 1.25rem 26%',
+			},
+			gridTemplateRows: {
+				'spotlight': '1fr 1.25rem',
+				'spotlight-md': '1fr 1.25rem 1fr',
+			},
 			fontFamily: {
 				serif: ['Poppins', 'sans-serif'],
 				sans: ['Inter', 'sans-serif']
