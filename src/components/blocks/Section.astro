@@ -25,7 +25,7 @@ const { articles, brand_logo, brand_link, height, leaderboard, mrec } = Astro.pr
 ---
 <section class="bg-yellow py-8 px-4">
     <FuseAd fuseId={ leaderboard } classes="mb-8 mx-auto text-center" />
-    <div class="flex mb-4 ml-4 items-center justify-start">
+    <a href={ brand_link } target="_blank" class="flex mb-4 ml-4 items-center justify-start">
         <div class="text-black text-xs mr-2 font-serif italic">More from</div>
         <img src={ brand_logo } height={ height } style={ `height: ${ height }px` } class="mr-2" />
         <svg xmlns="http://www.w3.org/2000/svg" class="-rotate-90" width="12.000017" height="10.003227" viewBox="0 0 12.000017 10.003227" version="1.1" id="svg849">
@@ -37,7 +37,7 @@ const { articles, brand_logo, brand_link, height, leaderboard, mrec } = Astro.pr
                 </g>
             </g>
         </svg>
-    </div>
+    </a>
     <div class="order-t-0 border-b border-b-grey mb-4"></div>
     <div class="sm:flex-grow overflow-hidden">
         <div class="sm:grid sm:grid-cols-3 sm:gap-4">

@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets'
+
 let { category, image, title, excerpt, link, brand_logo_light, brand_logo_dark, brand_logo_height, show_brand_logo, theme } = Astro.props
 
 if(theme == 'dark') {
@@ -11,9 +13,13 @@ if(theme == 'dark') {
 <a href={ link } class="flex w-full flex-col sm:block mb-8" target="_blank">
     <div class="overflow-hidden sm:flex h-36 mb-4">
         <figure class="relative w-full max-h-36 rounded overflow-hidden">
-            <img 
+            <Image
+                width="1024"
+                height="667" 
                 src={ image }
-                class=""
+                alt={ `Image for ${title}` }
+                loading="lazy"
+                class="aspect-video"
             />
         </figure>
     </div>

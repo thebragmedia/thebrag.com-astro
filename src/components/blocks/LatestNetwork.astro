@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets'
 import FuseAd from '@components/units/FuseAd.astro'
 
 type Article = {
@@ -19,7 +20,6 @@ interface Props {
 const { articles } = Astro.props
 ---
 <section class="overflow-hidden bg-black p-5 sm:rounded-t-md">
-    <div class="text-white text-md mr-2 font-serif italic mb-5"></div>
     <div class="sm:grid grid-rows-1 grid-cols-1" style="grid-template-columns: 15% 1.25rem 3fr 1.25rem 18.75rem;">
         <div class="row-start-1 row-end-auto col-start-1 col-end-4 relative text-white">
             <div class="grid h-full grid-cols-spotlight grid-rows-spotlight md:grid-cols-spotlight-md md:grid-rows-spotlight-md">
@@ -28,11 +28,12 @@ const { articles } = Astro.props
                         <a href={ articles[0].link } class="card overflow-hidden flex h-full w-full relative z-0 flex-col flex-nowrap" target="_blank">
                             <figure class="main-image flex relative w-full h-full max-w-full max-h-full">
                                 <div class="crop crop-5x6 relative overflow-hidden w-full">
-                                    <img 
-                                        src={ articles[0].image }
+                                    <Image
                                         width="725"
                                         height="800"
+                                        src={ articles[0].image }
                                         class="opacity-70 w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
+                                        alt={ `Image for ${articles[0].title}` }
                                     />
                                 </div>
                             </figure>
@@ -58,13 +59,15 @@ const { articles } = Astro.props
                 </div>
                 <div class="bg-dark col-start-1 col-end-2 row-start-3 row-end-3 sm:col-start-3 sm:col-end-4 sm:row-start-1 sm:row-end-2">
                     <article class="w-full h-full">
-                        <a href={ articles[1].link } class="card relative flex flex-col flex-nowrap">
+                        <a href={ articles[1].link } class="card relative flex flex-col flex-nowrap" target="_blank">
                             <figure class="flex relative w-full h-full max-w-full max-h-full">
                                 <div class="crop relative overflow-hidden w-full">
-                                    <img 
-                                        width="1068" height="779" 
+                                    <Image
+                                        width="1068" 
+                                        height="779" 
                                         src={ articles[1].image }
                                         class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
+                                        alt={ `Image for ${articles[1].title}` }
                                     />
                                 </div>
                             </figure>
@@ -86,13 +89,15 @@ const { articles } = Astro.props
                 </div>
                 <div class="bg-dark col-start-3 col-end-4 row-start-3 row-end-3 sm:col-start-3 sm:col-end-4 sm:row-start-3 sm:row-end-4">
                     <article class="w-full h-full">
-                        <a href={ articles[2].link } class="card relative flex flex-col flex-nowrap">
+                        <a href={ articles[2].link } class="card relative flex flex-col flex-nowrap" target="_blank">
                             <figure class="flex relative w-full h-full max-w-full max-h-full">
                                 <div class="crop relative overflow-hidden w-full">
-                                    <img 
-                                        width="1068" height="779" 
+                                    <Image
+                                        width="1068" 
+                                        height="779" 
                                         src={ articles[2].image }
                                         class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
+                                        alt={ `Image for ${articles[2].title}` }
                                     />
                                 </div>
                             </figure>
@@ -123,13 +128,15 @@ const { articles } = Astro.props
                     <div class="grid" style="grid-template-columns: 1fr; grid-template-rows: 1fr 1.25rem 1fr 1.255rem;">
                         <div class="bg-dark row-start-1 row-end-2">
                             <article class="w-full h-full">
-                                <a href={ articles[3].link } class="grid card relative" style="grid-template-columns: 1fr 2fr;  ">
+                                <a href={ articles[3].link } class="grid card relative" style="grid-template-columns: 1fr 2fr;" target="_blank">
                                     <figure class="flex relative w-full h-full max-w-full max-h-full">
                                         <div class="crop relative overflow-hidden w-full">
-                                            <img 
-                                                width="1068" height="779" 
+                                            <Image
+                                                width="1068" 
+                                                height="779" 
                                                 src={ articles[3].image }
                                                 class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
+                                                alt={ `Image for ${articles[3].title}` }
                                             />
                                         </div>
                                     </figure>
@@ -153,13 +160,15 @@ const { articles } = Astro.props
                         </div>
                         <div class="bg-dark row-start-3 row-end-4">
                             <article class="w-full h-full">
-                                <a href={ articles[4].link } class="grid card relative" style="grid-template-columns: 1fr 2fr;  ">
+                                <a href={ articles[4].link } class="grid card relative" style="grid-template-columns: 1fr 2fr;" target="_blank">
                                     <figure class="flex relative w-full h-full max-w-full max-h-full">
                                         <div class="crop relative overflow-hidden w-full">
-                                            <img 
-                                                width="1068" height="779" 
+                                            <Image
+                                                width="1068" 
+                                                height="779" 
                                                 src={ articles[4].image }
                                                 class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
+                                                alt={ `Image for ${articles[4].title}` }
                                             />
                                         </div>
                                     </figure>
@@ -183,13 +192,15 @@ const { articles } = Astro.props
                         </div>
                         <div class="bg-dark row-start-5 row-end-6">
                             <article class="w-full h-full">
-                                <a href={ articles[5].link } class="grid card relative" style="grid-template-columns: 1fr 2fr;  ">
+                                <a href={ articles[5].link } class="grid card relative" style="grid-template-columns: 1fr 2fr;" target="_blank">
                                     <figure class="flex relative w-full h-full max-w-full max-h-full">
                                         <div class="crop relative overflow-hidden w-full">
-                                            <img 
-                                                width="1068" height="779" 
+                                            <Image
+                                                width="1068" 
+                                                height="779" 
                                                 src={ articles[5].image }
                                                 class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
+                                                alt={ `Image for ${articles[5].title}` }
                                             />
                                         </div>
                                     </figure>
