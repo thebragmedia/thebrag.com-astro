@@ -1,4 +1,4 @@
-<header class="fixed w-full bg-black h-14 z-20 justify-evenly items-center p-2 hidden xl:flex sm:fixed sm:top-6">
+<header class="fixed w-full bg-black h-14 z-20 justify-evenly items-center p-2 hidden xl:flex sm:fixed sm:top-6 overflow-hidden">
     <a href="https://thebrag.com" class="w-48 flex justify-between items-center ml-6">
         <img src={ import.meta.env.LOGO } alt="" class="h-8">
     </a>
@@ -27,6 +27,14 @@
             <li class="flex items-center justify-evenly relative">
                 <a class="border-l border-light px-5 border-r" href="https://thebrag.com/jobs">
                     <img src={ `${ import.meta.env.LOGOS_URL }/thebragjobs-light.png` } class="h-6" alt="">
+                </a>
+            </li>
+            <li class="flex overflow-hidden justify-center items-center px-5">
+                <a href="https://au.rollingstone.com/subscribe-magazine/"target="_blank" class="relative z-10">
+                    <img src={ `${ import.meta.env.LOGOS_URL }/rsaulogo.png` } class="h-3" alt="">
+                </a>
+                <a href="https://au.rollingstone.com/subscribe-magazine/" class="block relative w-12 h-12" target="_blank">
+                    <img src="https://cdn-r2-1.thebrag.com/rs/uploads/2023/08/014_RSAUNZ_COVER-TroyeSivan_v.jpg?w=80" data-src="https://cdn-r2-1.thebrag.com/rs/uploads/2023/08/014_RSAUNZ_COVER-TroyeSivan_v.jpg?w=80" alt="" class="mag block m-1 rotate-6 absolute -left-8 top-0 opacity-95" style="width: 48px; transform .2s cubic-bezier(.6,-.28,.74,.05)">
                 </a>
             </li>
         </ul>
