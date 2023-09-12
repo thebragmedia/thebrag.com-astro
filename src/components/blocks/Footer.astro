@@ -151,7 +151,7 @@
         </ul>
     </nav>
 </footer>
-<section class="fixed w-full bg-black h-14 z-20 flex items-center top-6 p-2 sm:hidden justify-between">
+<section class="fixed w-full bg-black h-14 z-20 flex items-center top-6 p-2 xl:hidden justify-between">
     <div class="flex justify-center items-center">
         <button id="menu-button">
             <svg id="open" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white">
@@ -167,8 +167,14 @@
             <img src={ import.meta.env.LOGO } alt="" class="h-8">
         </a>
     </div>
-    <div id="menu-options" class="flex items-center justify-center relative">
-        <button class="search">
+    <div class="w-auto flex justify-center items-center border-light justify-self-end">
+        <a 
+            href="https://thebrag.com/wp-login.php?redirect_to=https%3A%2F%2Fthebrag.com" 
+            class="hover:text-primary mr-6 text-white text-xs font-bold uppercase font-serif"
+        >
+            Login / Signup
+        </a>
+        <button class="search border-light">
             <svg
                 class="h-6 w-6 text-white"
                 xmlns="http://www.w3.org/2000/svg"
@@ -182,9 +188,6 @@
             </svg>
         </button>
     </div>
-    <a href="https://thebrag.com/wp-login.php?redirect_to=https%3A%2F%2Fthebrag.com" class="hover:text-primary text-white text-xs font-bold uppercase font-serif">
-        Login / Signup
-    </a>
 </section>
 <div id="top-search-wrap" class="hidden fixed top-20 right-0 left-0 mx-auto z-10 bg-white w-full p-1 border-b border-dark">
     <form role="search" method="get" id="searchform" class="flex justify-center items-center max-w-[60.625rem] mx-auto" action="https://thebrag.com/">
