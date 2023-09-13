@@ -15,7 +15,7 @@ if(theme == 'dark') {
         <figure class="relative w-full max-h-36 rounded overflow-hidden">
             <img
                 alt={ `Image for ${title}` }
-                width="100%"
+                class=" max-w-[40rem]"
                 srcset={`
                     /cdn-cgi/image/fit=contain,width=320/${ image }   320w,
                     /cdn-cgi/image/fit=contain,width=640/${ image }   640w,
@@ -24,6 +24,7 @@ if(theme == 'dark') {
                     /cdn-cgi/image/fit=contain,width=2560/${ image } 2560w
                 `}
                 src={ `/cdn-cgi/image/width=960/${ image }` }
+                sizes="(max-width: 640px) 100vw, 640px"
             />
         </figure>
     </div>
