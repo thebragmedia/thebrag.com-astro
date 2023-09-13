@@ -16,16 +16,11 @@ if(theme == 'dark') {
                 alt={ `Image for ${title}` }
                 srcset={`
                     ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=320,height=180/${ image },
-                    ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=640,height=360/${ image } 2x,
+                    ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=640,height=360/${ image } 2x
                 `}
                 src={ `${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=320,height=180/${ image }` }
                 style="min-width: 277px; min-height: 156px;"
             />
-            <picture>
-                <source media="(max-width: 799px)" srcset="elva-480w-close-portrait.jpg" />
-                <source media="(min-width: 800px)" srcset="elva-800w.jpg" />
-                <img src="elva-800w.jpg" alt="Chris standing up holding his daughter Elva" />
-              </picture>
         </figure>
     </div>
     {
