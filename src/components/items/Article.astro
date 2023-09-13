@@ -8,18 +8,23 @@ if(theme == 'dark') {
 } else {
     var brand_logo = brand_logo_light
 }
-
+//class={ brand_link === 'https://www.indiewire.com' ? 'aspect-video' : '' }
 ---
 <a href={ link } class="flex w-full flex-col sm:block mb-8" target="_blank">
     <div class="overflow-hidden sm:flex h-36 mb-4">
         <figure class="relative w-full max-h-36 rounded overflow-hidden">
-            <Image
-                width="1024"
-                height="667" 
+            <img
                 src={ image }
                 alt={ `Image for ${title}` }
-                loading="lazy"
-                class={ brand_link === 'https://www.indiewire.com' ? 'aspect-video' : '' }
+                width="100%"
+                srcset={`
+                    /cdn-cgi/image/fit=contain,width=320/${ image }   320w,
+                    /cdn-cgi/image/fit=contain,width=640/${ image }   640w,
+                    /cdn-cgi/image/fit=contain,width=960/${ image }   960w,
+                    /cdn-cgi/image/fit=contain,width=1280/${ image } 1280w,
+                    /cdn-cgi/image/fit=contain,width=2560/${ image } 2560w
+                `}
+                src={ `/cdn-cgi/image/width=960/${ image }` }
             />
         </figure>
     </div>
