@@ -16,13 +16,14 @@ if(theme == 'dark') {
             <img
                 alt={ `Image for ${title}` }
                 srcset={`
-                    /cdn-cgi/image/fit=contain,width=320/${ image }   320w,
-                    /cdn-cgi/image/fit=contain,width=640/${ image }   640w,
-                    /cdn-cgi/image/fit=contain,width=960/${ image }   960w,
-                    /cdn-cgi/image/fit=contain,width=1280/${ image } 1280w,
-                    /cdn-cgi/image/fit=contain,width=2560/${ image } 2560w
+                    ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=320,height=180/${ image }   320w,
+                    ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=640,height=360/${ image }   640w,
+                    ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=960,height=540/${ image }   960w,
+                    ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=1280,height=720/${ image } 1280w,
+                    ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=2560,height=1440/${ image } 2560w
                 `}
-                src={ `/cdn-cgi/image/width=960/${ image }` }
+                src={ `${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=960,height=540/${ image }` }
+                style="min-width: 277px; min-height: 156px;"
             />
         </figure>
     </div>
@@ -51,5 +52,3 @@ if(theme == 'dark') {
         class="text-black font-sans text-base sm:px-4 whitespace-normal"
     />
 </a>
-
-<!-- class="h-auto object-cover absolute object-top obeject-center top-2/4 left-2/4 max-w-none w-[calc(100%+.106rem)] transform -translate-x-2/4 -translate-y-2/4" -->
