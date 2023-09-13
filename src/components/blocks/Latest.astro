@@ -9,16 +9,12 @@ type Article = {
 	brand_logo: string
 }
 
-interface Props {
-    articles: Article[]
-}
-
 import '@/node_modules/@glidejs/glide/dist/css/glide.core.min.css'
 
+import { getNetworkMustRead } from '@libs/api'
 import Article from '@components/items/Article.astro'
-import ButtonLink from '@components/items/ButtonLink.astro'
 
-const { articles } = Astro.props
+const articles = await getNetworkMustRead()
 ---
 <section class="py-2 bg-yellow w-full max-w-[62.5rem] m-auto">
     <div class="m-6">
@@ -40,7 +36,7 @@ const { articles } = Astro.props
                 <div class="glide__slides">
                     {
                         articles?.length > 0 && articles.map((article: Article) => (
-                            <Article {...article} show_brand_logo={ true } theme="dark" />
+                            <Article {...article} show_brand_logo={ true } theme="dark" classes="ml-2 mr-2" />
                         ))
                     }
                 </div>

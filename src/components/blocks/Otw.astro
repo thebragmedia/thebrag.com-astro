@@ -1,20 +1,8 @@
 ---
-interface Props {
-    votw: {
-        artist: string
-        song: string
-        link: string
-        image: string
-    }
-    rotw: {
-        artist: string
-        title: string
-        link: string
-        image: string
-    }
-}
+import { getVotw, getRotw } from '@libs/api'
 
-const { votw, rotw } = Astro.props
+const votw = await getVotw()
+const rotw = await getRotw()
 ---
 <section class="bg-black">
     <div class="py-8 px-4 sm:flex sm:items-start">

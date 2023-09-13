@@ -1,7 +1,4 @@
 ---
-import { Image } from 'astro:assets'
-import FuseAd from '@components/units/FuseAd.astro'
-
 type Article = {
 	image: string
 	title: string
@@ -13,11 +10,11 @@ type Article = {
     brand_logo_height: string
 }
 
-interface Props {
-    articles: Article[]
-}
+import { Image } from 'astro:assets'
+import FuseAd from '@components/items/FuseAd.astro'
+import { getNetworkSpotlight } from '@libs/api'
 
-const { articles } = Astro.props
+const articles = await getNetworkSpotlight()
 ---
 <section class="overflow-hidden bg-black p-5 sm:rounded-t-md">
     <div class="sm:grid grid-rows-1 grid-cols-1" style="grid-template-columns: 15% 1.25rem 3fr 1.25rem 18.75rem;">

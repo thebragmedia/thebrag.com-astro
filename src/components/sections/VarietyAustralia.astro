@@ -1,0 +1,15 @@
+---
+import { getLatestVARAU } from '@libs/api'
+import Section from '@components/blocks/Section.astro'
+
+const articles = await getLatestVARAU()
+---
+
+<Section 
+    articles={ articles }
+    brand_link="https://au.variety.com"
+    brand_logo={ `${ import.meta.env.LOGOS_URL }/au.variety-dark.png` }
+    height={ 40 }
+    leaderboard="22339066322"
+    mrec="22339066304"
+/>

@@ -1,7 +1,4 @@
 ---
-// # libs
-import { getNetworkSpotlight, getNetworkMustRead, getVotw, getRotw, getLatestTB, getLatestRSAU, getLatestVARAU, getLatestTD, getLatestTMN } from '@libs/api'
-
 // # site layout
 import Layout from '@layouts/Layout.astro'
 
@@ -9,79 +6,30 @@ import Layout from '@layouts/Layout.astro'
 import LatestNetwork from '@components/blocks/LatestNetwork.astro'
 import Latest from '@components/blocks/Latest.astro'
 import Otw from '@components/blocks/Otw.astro'
-import Section from '@components/blocks/Section.astro'
+
+// # sections - load these in there own islands for faster load times
+import TheBrag from '@components/sections/TheBrag.astro'
+import RollingStoneAustralia from '@components/sections/RollingStoneAustralia.astro'
+import VarietyAustralia from '@components/sections/VarietyAustralia.astro'
+import ToneDeaf from '@components/sections/ToneDeaf.astro'
+import TheMusicNetwork from '@components/sections/TheMusicNetwork.astro'
 
 // # components
-import FuseAd from '@components/units/FuseAd.astro'
-
-const networkSpotlight = await getNetworkSpotlight()
-const networkMustRead = await getNetworkMustRead()
-
-const votw = await getVotw()
-const rotw = await getRotw()
-
-const latestTB = await getLatestTB()
-const latestRSAU = await getLatestRSAU()
-const latestVARAU = await getLatestVARAU()
-const latestTD = await getLatestTD()
-const latestTMN = await getLatestTMN()
-
+import FuseAd from '@components/items/FuseAd.astro'
 ---
 <Layout>
 	<main class="mt-24 sm:mt-20 z-10 w-full max-w-[62.5rem] m-auto relative">
 		<div class="bg-white sm:bg-transparent fixed sm:relative bottom-0 py-4 min-h-[3.125rem] sm:min-h-[15.625rem] w-full m-auto max-w-[62.5rem] flex justify-center z-50">
 			<FuseAd fuseId="22339066295" />
 		</div>
-		<LatestNetwork 
-			articles={ networkSpotlight }
-		/>
-		<Latest 
-			articles={ networkMustRead }
-		/>
-		<Otw 
-			votw={ votw }
-			rotw={ rotw }
-		/>
-		<Section 
-			articles={ latestTB }
-			brand_link="https://thebrag.com"
-			brand_logo={ `${ import.meta.env.LOGOS_URL }/thebrag-dark.png` }
-			height={ 30 }
-			leaderboard="22339066301"
-			mrec="22339226176"
-		/>
-		<Section 
-			articles={ latestRSAU }
-			brand_link="https://au.rollingstone.com"
-			brand_logo={ `${ import.meta.env.LOGOS_URL }/au.rollingstone-dark.png` }
-			height={ 30 }
-			leaderboard="22339066319"
-			mrec="22339066292"
-		/>
-		<Section 
-			articles={ latestVARAU }
-			brand_link="https://au.variety.com"
-			brand_logo={ `${ import.meta.env.LOGOS_URL }/au.variety-dark.png` }
-			height={ 40 }
-			leaderboard="22339066322"
-			mrec="22339066304"
-		/>
-		<Section 
-			articles={ latestTD }
-			brand_link="https://tonedeaf.thebrag.com"
-			brand_logo={ `${ import.meta.env.LOGOS_URL }/tonedeaf-dark.png` }
-			height={ 40 }
-			leaderboard="22339066316"
-			mrec="22339066307"
-		/>
-		<Section 
-			articles={ latestTMN }
-			brand_link="https://themusicnetwork.com"
-			brand_logo={ `${ import.meta.env.LOGOS_URL }/themusicnetwork-dark.png` }
-			height={ 45 }
-			leaderboard="22339066313"
-			mrec="22339066310"
-		/>
+		<LatestNetwork />
+		<Latest />
+		<Otw />
+		<TheBrag />
+		<RollingStoneAustralia />
+		<VarietyAustralia />
+		<ToneDeaf />
+		<TheMusicNetwork />
 	</main>
 </Layout>
 <div id="skin" class="hidden lg:block fixed top-20 left-1/2 -translate-x-1/2 z-0">

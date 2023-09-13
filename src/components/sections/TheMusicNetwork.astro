@@ -1,0 +1,15 @@
+---
+import { getLatestTMN } from '@libs/api'
+import Section from '@components/blocks/Section.astro'
+
+const articles = await getLatestTMN()
+---
+
+<Section 
+    articles={ articles }
+    brand_link="https://themusicnetwork.com"
+    brand_logo={ `${ import.meta.env.LOGOS_URL }/themusicnetwork-dark.png` }
+    height={ 45 }
+    leaderboard="22339066313"
+    mrec="22339066310"
+/>
