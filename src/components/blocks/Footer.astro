@@ -190,7 +190,7 @@
     </div>
 </section>
 <div id="top-search-wrap" class="hidden fixed top-20 right-0 left-0 mx-auto z-10 bg-white w-full p-1 border-b border-dark">
-    <form role="search" method="get" id="searchform" class="flex justify-center items-center max-w-[60.625rem] mx-auto" action="https://thebrag.com/">
+    <form role="search" method="get" id="searchform" class="flex justify-center items-center max-w-[60.625rem] mx-auto">
         <div id="close-input" class="p-2 m-auto cursor-pointer">
             <img src="https://cdn.thebrag.com/icons/cross-dark.svg" width="16" height="16" alt="<" class="w-2 h-2" />
         </div>
@@ -402,12 +402,24 @@
     const menuOptions = document.getElementById('menu-options')
     const bbody = document.getElementsByTagName('body')[0]
 
+    const searchForm = document.getElementById('searchform')
+
     search?.forEach(ele => {
         ele?.addEventListener('click', e => {
             e.preventDefault()
 
             topSearchWrap?.classList.toggle('hidden')
         })
+    })
+
+    searchForm?.addEventListener('submit', e => {
+        e.preventDefault()
+
+        const searchInput = document.querySelector('#searchform input[name="s"]')
+
+        if (searchInput?.value) {
+            window.location.href = `https://thebrag.localhost/search/${ searchInput.value }`
+        }
     })
 
     closeInput?.addEventListener('click', e => {
