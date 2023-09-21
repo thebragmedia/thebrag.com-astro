@@ -1,3 +1,10 @@
+---
+// 
+import { get } from '@libs/api'
+
+const [ current_issue, error ] = await get( `https://au.rollingstone.com/wp-json/tbm_mag_sub/v1/next_issue_details` )
+---
+
 <header class="fixed w-full bg-black h-14 z-20 justify-evenly items-center p-2 hidden xl:flex sm:fixed sm:top-6 overflow-hidden">
     <a href="https://thebrag.com" class="w-48 flex justify-between items-center ml-6">
         <img src={ import.meta.env.LOGO } alt="" class="h-8">
@@ -29,15 +36,20 @@
                     <img src={ `${ import.meta.env.LOGOS_URL }/thebragjobs-light.png` } class="h-6" alt="">
                 </a>
             </li>
-            <li class="flex overflow-hidden justify-center items-center px-5 text-[0.5625rem] capitalize font-thin">
-                <a href="https://au.rollingstone.com/subscribe-magazine/"target="_blank" class="relative z-10">
-                    <img src={ `${ import.meta.env.LOGOS_URL }/rsaulogo.png` } class="h-3 drop-shadow-2xl" alt="">
-                    <span class="drop-shadow-2xl">Issue #14 Out Now!</span>
-                </a>
-                <a href="https://au.rollingstone.com/subscribe-magazine/" class="block relative w-12 h-12" target="_blank">
-                    <img src="https://cdn-r2-1.thebrag.com/rs/uploads/2023/08/014_RSAUNZ_COVER-TroyeSivan_v.jpg?w=80" data-src="https://cdn-r2-1.thebrag.com/rs/uploads/2023/08/014_RSAUNZ_COVER-TroyeSivan_v.jpg?w=80" alt="" class="mag block m-1 rotate-6 absolute -left-6 top-0 opacity-90" style="width: 48px; transform .2s cubic-bezier(.6,-.28,.74,.05)">
-                </a>
-            </li>
+            { 
+            current_issue?.data &&
+                <li class="flex overflow-hidden justify-center items-center px-5 text-[0.5625rem] capitalize font-thin">
+                    <a href="https://au.rollingstone.com/subscribe-magazine/"target="_blank" class="relative z-10">
+                        <img src={ `${ import.meta.env.LOGOS_URL }/rsaulogo.png` } class="h-3 drop-shadow-2xl" alt="">
+                        <span class="drop-shadow-2xl">
+                            { current_issue.data.issue } Out Now!
+                        </span>
+                    </a>
+                    <a href="https://au.rollingstone.com/subscribe-magazine/" class="block relative w-12 h-12" target="_blank">
+                        <img src="https://cdn-r2-1.thebrag.com/rs/uploads/2023/08/014_RSAUNZ_COVER-TroyeSivan_v.jpg?w=80" data-src="https://cdn-r2-1.thebrag.com/rs/uploads/2023/08/014_RSAUNZ_COVER-TroyeSivan_v.jpg?w=80" alt="" class="mag block m-1 rotate-6 absolute -left-6 top-0 opacity-90" style="width: 48px; transform .2s cubic-bezier(.6,-.28,.74,.05)">
+                    </a>
+                </li>
+            }
         </ul>
     </nav>
     <div class="w-60 flex justify-center items-center mr-6 border-l border-light px-5 border-r">
