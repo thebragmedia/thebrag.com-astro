@@ -4,12 +4,14 @@ import Section from '@components/blocks/Section.astro'
 
 const articles = await getLatestRSAU()
 ---
-
-<Section 
-    articles={ articles }
-    brand_link="https://au.rollingstone.com"
-    brand_logo={ `${ import.meta.env.LOGOS_URL }/au.rollingstone-dark.png` }
-    height={ 30 }
-    leaderboard="22339066319"
-    mrec="22339066292"
-/>
+{
+    articles.length > 0 && 
+    <Section 
+        articles={ articles }
+        brand_link="https://au.rollingstone.com"
+        brand_logo={ `${ import.meta.env.LOGOS_URL }/au.rollingstone-dark.png` }
+        height={ 30 }
+        leaderboard="22339066319"
+        mrec="22339066292"
+    />
+}

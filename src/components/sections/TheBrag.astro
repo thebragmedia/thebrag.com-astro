@@ -4,12 +4,14 @@ import Section from '@components/blocks/Section.astro'
 
 const articles = await getLatestTB()
 ---
-
-<Section 
-    articles={ articles }
-    brand_link="https://thebrag.com"
-    brand_logo={ `${ import.meta.env.LOGOS_URL }/thebrag-dark.png` }
-    height={ 30 }
-    leaderboard="22339066301"
-    mrec="22339226176"
-/>
+{
+    articles.length > 0 && 
+    <Section 
+        articles={ articles }
+        brand_link="https://thebrag.com"
+        brand_logo={ `${ import.meta.env.LOGOS_URL }/thebrag-dark.png` }
+        height={ 30 }
+        leaderboard="22339066301"
+        mrec="22339226176"
+    />
+}

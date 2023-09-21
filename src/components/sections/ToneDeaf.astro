@@ -4,12 +4,14 @@ import Section from '@components/blocks/Section.astro'
 
 const articles = await getLatestTD()
 ---
-
-<Section 
-    articles={ articles }
-    brand_link="https://tonedeaf.thebrag.com"
-    brand_logo={ `${ import.meta.env.LOGOS_URL }/tonedeaf-dark.png` }
-    height={ 40 }
-    leaderboard="22339066316"
-    mrec="22339066307"
-/>
+{
+    articles.length > 0 && 
+    <Section 
+        articles={ articles }
+        brand_link="https://tonedeaf.thebrag.com"
+        brand_logo={ `${ import.meta.env.LOGOS_URL }/tonedeaf-dark.png` }
+        height={ 40 }
+        leaderboard="22339066316"
+        mrec="22339066307"
+    />
+}

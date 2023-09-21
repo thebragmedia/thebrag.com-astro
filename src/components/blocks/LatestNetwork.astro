@@ -16,290 +16,293 @@ import { getNetworkSpotlight } from '@libs/api'
 
 const articles = await getNetworkSpotlight()
 ---
-<section class="overflow-hidden bg-black p-5 sm:rounded-t-md">
-    <div class="sm:grid grid-rows-1 grid-cols-1" style="grid-template-columns: 15% 1.25rem 3fr 1.25rem 18.75rem;">
-        <div class="row-start-1 row-end-auto col-start-1 col-end-4 relative text-white">
-            <div class="grid h-full grid-cols-spotlight grid-rows-spotlight md:grid-cols-spotlight-md md:grid-rows-spotlight-md">
-                <div class="bg-dark col-start-1 col-end-4 sm:col-end-2 row-start-1 row-end-2 sm:row-end-4">
-                    <article class="flex w-full h-full">
-                        <a href={ articles[0].link } class="card overflow-hidden flex h-full w-full relative z-0 flex-col flex-nowrap" target="_blank">
-                            <figure class="main-image flex relative w-full h-full max-w-full max-h-full">
-                                <div class="crop crop-5x6 relative overflow-hidden w-full">
-                                    {
-                                        articles[0].brand_link == 'https://www.gamerevolution.com' ?
-                                        <Image
-                                            width="480" 
-                                            height="960" 
-                                            src={ articles[0].image }
-                                            class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
-                                            alt={ `Image for ${articles[0].title}` }
-                                        />
-                                        :
+{
+    articles.length > 0 &&
+    <section class="overflow-hidden bg-black p-5 sm:rounded-t-md">
+        <div class="sm:grid grid-rows-1 grid-cols-1" style="grid-template-columns: 15% 1.25rem 3fr 1.25rem 18.75rem;">
+            <div class="row-start-1 row-end-auto col-start-1 col-end-4 relative text-white">
+                <div class="grid h-full grid-cols-spotlight grid-rows-spotlight md:grid-cols-spotlight-md md:grid-rows-spotlight-md">
+                    <div class="bg-dark col-start-1 col-end-4 sm:col-end-2 row-start-1 row-end-2 sm:row-end-4">
+                        <article class="flex w-full h-full">
+                            <a href={ articles[0].link } class="card overflow-hidden flex h-full w-full relative z-0 flex-col flex-nowrap" target="_blank">
+                                <figure class="main-image flex relative w-full h-full max-w-full max-h-full">
+                                    <div class="crop crop-5x6 relative overflow-hidden w-full">
+                                        {
+                                            articles[0].brand_link == 'https://www.gamerevolution.com' ?
+                                            <Image
+                                                width="480" 
+                                                height="960" 
+                                                src={ articles[0].image }
+                                                class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
+                                                alt={ `Image for ${articles[0].title}` }
+                                            />
+                                            :
+                                            <img
+                                                alt={ `Image for ${articles[0].title}` }
+                                                srcset={`
+                                                    ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=480,height=960/${ articles[0].image },
+                                                    ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=720,height=1440/${ articles[0].image } 2x
+                                                `}
+                                                src={ `${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=480,height=960/${ articles[0].image }` }
+                                                class="opacity-70 w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
+                                            />
+                                        }
+                                    </div>
+                                </figure>
+                                <header class="absolute bottom-0 left-0 w-full z-10 flex flex-col flex-nowrap p-8">
+                                    <div class="mb-1">
                                         <img
-                                            alt={ `Image for ${articles[0].title}` }
-                                            srcset={`
-                                                ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=480,height=960/${ articles[0].image },
-                                                ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=720,height=1440/${ articles[0].image } 2x
-                                            `}
-                                            src={ `${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=480,height=960/${ articles[0].image }` }
-                                            class="opacity-70 w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
+                                            src={ articles[0].brand_logo_light } 
+                                            class="inline-block"
+                                            style={ `height: ${ articles[0]?.brand_logo_height ? articles[0]?.brand_logo_height : '1.25rem' }` }
                                         />
-                                    }
-                                </div>
-                            </figure>
-                            <header class="absolute bottom-0 left-0 w-full z-10 flex flex-col flex-nowrap p-8">
-                                <div class="mb-1">
-                                    <img
-                                        src={ articles[0].brand_logo_light } 
-                                        class="inline-block"
-                                        style={ `height: ${ articles[0]?.brand_logo_height ? articles[0]?.brand_logo_height : '1.25rem' }` }
+                                    </div>
+                                    <h3 
+                                        set:html={ articles[0].title }
+                                        class="text-white font-serif font-bold text-xl mb-1"
                                     />
-                                </div>
-                                <h3 
-                                    set:html={ articles[0].title }
-                                    class="text-white font-serif font-bold text-xl mb-1"
-                                />
-                                <p
-                                    set:html={ articles[0].excerpt }
-                                    class="text-[#ccc] font-sans text-base"
-                                />
-                            </header>
-                        </a>
-                    </article>
-                </div>
-                <div class="bg-dark col-start-1 col-end-2 row-start-3 row-end-3 sm:col-start-3 sm:col-end-4 sm:row-start-1 sm:row-end-2">
-                    <article class="w-full h-full">
-                        <a href={ articles[1].link } class="card relative flex flex-col flex-nowrap" target="_blank">
-                            <figure class="flex relative w-full h-full max-w-full max-h-full">
-                                <div class="crop relative overflow-hidden w-full">
-                                    {
-                                        articles[1].brand_link == 'https://www.gamerevolution.com' ?
-                                        <Image
-                                            width="300" 
-                                            height="300" 
-                                            src={ articles[0].image }
-                                            class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
-                                            alt={ `Image for ${articles[1].title}` }
-                                        />
-                                        :
+                                    <p
+                                        set:html={ articles[0].excerpt }
+                                        class="text-[#ccc] font-sans text-base"
+                                    />
+                                </header>
+                            </a>
+                        </article>
+                    </div>
+                    <div class="bg-dark col-start-1 col-end-2 row-start-3 row-end-3 sm:col-start-3 sm:col-end-4 sm:row-start-1 sm:row-end-2">
+                        <article class="w-full h-full">
+                            <a href={ articles[1].link } class="card relative flex flex-col flex-nowrap" target="_blank">
+                                <figure class="flex relative w-full h-full max-w-full max-h-full">
+                                    <div class="crop relative overflow-hidden w-full">
+                                        {
+                                            articles[1].brand_link == 'https://www.gamerevolution.com' ?
+                                            <Image
+                                                width="300" 
+                                                height="300" 
+                                                src={ articles[0].image }
+                                                class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
+                                                alt={ `Image for ${articles[1].title}` }
+                                            />
+                                            :
+                                            <img
+                                                alt={ `Image for ${articles[1].title}` }
+                                                srcset={`
+                                                    ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=300,height=300/${ articles[1]. image },
+                                                    ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=600,height=600/${ articles[1].image } 2x
+                                                `}
+                                                src={ `${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=300,height=300/${ articles[1].image }` }
+                                                class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
+                                            />
+                                        }
+                                    </div>
+                                </figure>
+                                <header class="p-3">
+                                    <div class="mb-1">
                                         <img
-                                            alt={ `Image for ${articles[1].title}` }
-                                            srcset={`
-                                                ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=300,height=300/${ articles[1]. image },
-                                                ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=600,height=600/${ articles[1].image } 2x
-                                            `}
-                                            src={ `${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=300,height=300/${ articles[1].image }` }
-                                            class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
+                                            src={ articles[1].brand_logo_light } 
+                                            class="inline-block"
+                                            style={ `height: ${ articles[1]?.brand_logo_height ? articles[1]?.brand_logo_height : '1.25rem' }` }
                                         />
-                                    }
-                                </div>
-                            </figure>
-                            <header class="p-3">
-                                <div class="mb-1">
-                                    <img
-                                        src={ articles[1].brand_logo_light } 
-                                        class="inline-block"
-                                        style={ `height: ${ articles[1]?.brand_logo_height ? articles[1]?.brand_logo_height : '1.25rem' }` }
+                                    </div>
+                                    <h3 
+                                        set:html={ articles[1].title }
+                                        class="text-white font-serif font-bold text-xs"
                                     />
-                                </div>
-                                <h3 
-                                    set:html={ articles[1].title }
-                                    class="text-white font-serif font-bold text-xs"
-                                />
-                            </header>
-                        </a>
-                    </article>
-                </div>
-                <div class="bg-dark col-start-3 col-end-4 row-start-3 row-end-3 sm:col-start-3 sm:col-end-4 sm:row-start-3 sm:row-end-4">
-                    <article class="w-full h-full">
-                        <a href={ articles[2].link } class="card relative flex flex-col flex-nowrap" target="_blank">
-                            <figure class="flex relative w-full h-full max-w-full max-h-full">
-                                <div class="crop relative overflow-hidden w-full">
-                                    {
-                                        articles[2].brand_link == 'https://www.gamerevolution.com' ?
-                                        <Image
-                                            width="300" 
-                                            height="300" 
-                                            src={ articles[2].image }
-                                            class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
-                                            alt={ `Image for ${articles[2].title}` }
-                                        />
-                                        :
+                                </header>
+                            </a>
+                        </article>
+                    </div>
+                    <div class="bg-dark col-start-3 col-end-4 row-start-3 row-end-3 sm:col-start-3 sm:col-end-4 sm:row-start-3 sm:row-end-4">
+                        <article class="w-full h-full">
+                            <a href={ articles[2].link } class="card relative flex flex-col flex-nowrap" target="_blank">
+                                <figure class="flex relative w-full h-full max-w-full max-h-full">
+                                    <div class="crop relative overflow-hidden w-full">
+                                        {
+                                            articles[2].brand_link == 'https://www.gamerevolution.com' ?
+                                            <Image
+                                                width="300" 
+                                                height="300" 
+                                                src={ articles[2].image }
+                                                class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
+                                                alt={ `Image for ${articles[2].title}` }
+                                            />
+                                            :
+                                            <img
+                                                alt={ `Image for ${articles[2].title}` }
+                                                srcset={`
+                                                    ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=300,height=300/${ articles[2].image },
+                                                    ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=600,height=600/${ articles[2].image } 2x
+                                                `}
+                                                src={ `${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=300,height=300/${ articles[2].image }` }
+                                                class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
+                                            />
+                                        }
+                                    </div>
+                                </figure>
+                                <header class="p-3">
+                                    <div class="mb-1">
                                         <img
-                                            alt={ `Image for ${articles[2].title}` }
-                                            srcset={`
-                                                ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=300,height=300/${ articles[2].image },
-                                                ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=600,height=600/${ articles[2].image } 2x
-                                            `}
-                                            src={ `${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=300,height=300/${ articles[2].image }` }
-                                            class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
+                                            src={ articles[2].brand_logo_light } 
+                                            class="inline-block"
+                                            style={ `height: ${ articles[2]?.brand_logo_height ? articles[2]?.brand_logo_height : '1.25rem' }` }
                                         />
-                                    }
-                                </div>
-                            </figure>
-                            <header class="p-3">
-                                <div class="mb-1">
-                                    <img
-                                        src={ articles[2].brand_logo_light } 
-                                        class="inline-block"
-                                        style={ `height: ${ articles[2]?.brand_logo_height ? articles[2]?.brand_logo_height : '1.25rem' }` }
+                                    </div>
+                                    <h3 
+                                        set:html={ articles[2].title }
+                                        class="text-white font-serif font-bold text-xs"
                                     />
-                                </div>
-                                <h3 
-                                    set:html={ articles[2].title }
-                                    class="text-white font-serif font-bold text-xs"
-                                />
-                            </header>
-                        </a>
-                    </article>
+                                </header>
+                            </a>
+                        </article>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="col-start-5 col-end-6 row-start-1 row-end-auto relative text-white">
-            <div class="sm:grid w-full h-full" style="grid-template-columns: 1fr; grid-template-rows: 250px 1.25rem 1fr;">
-                <div class="row-start-1 row-end-2">
-                    <FuseAd fuseId="22339066289" classes="mb-8 mx-auto text-center" />
-                </div>
-                <div class="row-start-3 row-end-4">
-                    <div class="grid" style="grid-template-columns: 1fr; grid-template-rows: 1fr 1.25rem 1fr 1.255rem;">
-                        <div class="bg-dark row-start-1 row-end-2">
-                            <article class="w-full h-full">
-                                <a href={ articles[3].link } class="grid card relative" style="grid-template-columns: 1fr 2fr;" target="_blank">
-                                    <figure class="flex relative w-full h-full max-w-full max-h-full">
-                                        <div class="crop relative overflow-hidden w-full">
-                                            {
-                                                articles[3].brand_link == 'https://www.gamerevolution.com' ?
-                                                <Image
-                                                    width="300" 
-                                                    height="300" 
-                                                    src={ articles[3].image }
-                                                    class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
-                                                    alt={ `Image for ${articles[3].title}` }
-                                                />
-                                                :
-                                                <img
-                                                    alt={ `Image for ${articles[3].title}` }
-                                                    srcset={`
-                                                    ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=300,height=300/${ articles[3].image },
-                                                    ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=600,height=600/${ articles[3].image } 2x
-                                                `}
-                                                    src={ `${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=300,height=300/${ articles[3].image }` }
-                                                    class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
-                                                />
-                                            }
-                                        </div>
-                                    </figure>
-                                    <div>
-                                        <header class="p-3">
-                                            <div class="mb-1">
-                                                <img
-                                                    src={ articles[3].brand_logo_light } 
-                                                    class="inline-block"
-                                                    style={ `height: ${ articles[3]?.brand_logo_height ? articles[3]?.brand_logo_height : '1.25rem' }` }
-                                                />
+            <div class="col-start-5 col-end-6 row-start-1 row-end-auto relative text-white">
+                <div class="sm:grid w-full h-full" style="grid-template-columns: 1fr; grid-template-rows: 250px 1.25rem 1fr;">
+                    <div class="row-start-1 row-end-2">
+                        <FuseAd fuseId="22339066289" classes="mb-8 mx-auto text-center" />
+                    </div>
+                    <div class="row-start-3 row-end-4">
+                        <div class="grid" style="grid-template-columns: 1fr; grid-template-rows: 1fr 1.25rem 1fr 1.255rem;">
+                            <div class="bg-dark row-start-1 row-end-2">
+                                <article class="w-full h-full">
+                                    <a href={ articles[3].link } class="grid card relative" style="grid-template-columns: 1fr 2fr;" target="_blank">
+                                        <figure class="flex relative w-full h-full max-w-full max-h-full">
+                                            <div class="crop relative overflow-hidden w-full">
+                                                {
+                                                    articles[3].brand_link == 'https://www.gamerevolution.com' ?
+                                                    <Image
+                                                        width="300" 
+                                                        height="300" 
+                                                        src={ articles[3].image }
+                                                        class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
+                                                        alt={ `Image for ${articles[3].title}` }
+                                                    />
+                                                    :
+                                                    <img
+                                                        alt={ `Image for ${articles[3].title}` }
+                                                        srcset={`
+                                                        ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=300,height=300/${ articles[3].image },
+                                                        ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=600,height=600/${ articles[3].image } 2x
+                                                    `}
+                                                        src={ `${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=300,height=300/${ articles[3].image }` }
+                                                        class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
+                                                    />
+                                                }
                                             </div>
-                                            <h3 
-                                                set:html={ articles[3].title }
-                                                class="text-white font-serif font-bold text-xs"
-                                            />
-                                        </header>
-                                    </div>
-                                </a>
-                            </article>
-                        </div>
-                        <div class="bg-dark row-start-3 row-end-4">
-                            <article class="w-full h-full">
-                                <a href={ articles[4].link } class="grid card relative" style="grid-template-columns: 1fr 2fr;" target="_blank">
-                                    <figure class="flex relative w-full h-full max-w-full max-h-full">
-                                        <div class="crop relative overflow-hidden w-full">
-                                            {
-                                                articles[4].brand_link == 'https://www.gamerevolution.com' ?
-                                                <Image
-                                                    width="300" 
-                                                    height="300" 
-                                                    src={ articles[4].image }
-                                                    class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
-                                                    alt={ `Image for ${articles[4].title}` }
+                                        </figure>
+                                        <div>
+                                            <header class="p-3">
+                                                <div class="mb-1">
+                                                    <img
+                                                        src={ articles[3].brand_logo_light } 
+                                                        class="inline-block"
+                                                        style={ `height: ${ articles[3]?.brand_logo_height ? articles[3]?.brand_logo_height : '1.25rem' }` }
+                                                    />
+                                                </div>
+                                                <h3 
+                                                    set:html={ articles[3].title }
+                                                    class="text-white font-serif font-bold text-xs"
                                                 />
-                                                :
-                                                <img
-                                                    alt={ `Image for ${articles[4].title}` }
-                                                    srcset={`
-                                                    ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=300,height=300/${ articles[4].image },
-                                                    ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=600,height=600/${ articles[4].image } 2x
-                                                `}
-                                                    src={ `${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=300,height=300/${ articles[4].image }` }
-                                                    class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
-                                                />
-                                            }
+                                            </header>
                                         </div>
-                                    </figure>
-                                    <div>
-                                        <header class="p-3">
-                                            <div class="mb-1">
-                                                <img
-                                                    src={ articles[4].brand_logo_light } 
-                                                    class="inline-block"
-                                                    style={ `height: ${ articles[4]?.brand_logo_height ? articles[4]?.brand_logo_height : '1.25rem' }` }
-                                                />
+                                    </a>
+                                </article>
+                            </div>
+                            <div class="bg-dark row-start-3 row-end-4">
+                                <article class="w-full h-full">
+                                    <a href={ articles[4].link } class="grid card relative" style="grid-template-columns: 1fr 2fr;" target="_blank">
+                                        <figure class="flex relative w-full h-full max-w-full max-h-full">
+                                            <div class="crop relative overflow-hidden w-full">
+                                                {
+                                                    articles[4].brand_link == 'https://www.gamerevolution.com' ?
+                                                    <Image
+                                                        width="300" 
+                                                        height="300" 
+                                                        src={ articles[4].image }
+                                                        class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
+                                                        alt={ `Image for ${articles[4].title}` }
+                                                    />
+                                                    :
+                                                    <img
+                                                        alt={ `Image for ${articles[4].title}` }
+                                                        srcset={`
+                                                        ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=300,height=300/${ articles[4].image },
+                                                        ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=600,height=600/${ articles[4].image } 2x
+                                                    `}
+                                                        src={ `${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=300,height=300/${ articles[4].image }` }
+                                                        class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
+                                                    />
+                                                }
                                             </div>
-                                            <h3 
-                                                set:html={ articles[4].title }
-                                                class="text-white font-serif font-bold text-xs"
-                                            />
-                                        </header>
-                                    </div>
-                                </a>
-                            </article>
-                        </div>
-                        <div class="bg-dark row-start-5 row-end-6">
-                            <article class="w-full h-full">
-                                <a href={ articles[5].link } class="grid card relative" style="grid-template-columns: 1fr 2fr;" target="_blank">
-                                    <figure class="flex relative w-full h-full max-w-full max-h-full">
-                                        <div class="crop relative overflow-hidden w-full">
-                                            {
-                                                articles[5].brand_link == 'https://www.gamerevolution.com' ?
-                                                <Image
-                                                    width="300" 
-                                                    height="300" 
-                                                    src={ articles[5].image }
-                                                    class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
-                                                    alt={ `Image for ${articles[5].title}` }
+                                        </figure>
+                                        <div>
+                                            <header class="p-3">
+                                                <div class="mb-1">
+                                                    <img
+                                                        src={ articles[4].brand_logo_light } 
+                                                        class="inline-block"
+                                                        style={ `height: ${ articles[4]?.brand_logo_height ? articles[4]?.brand_logo_height : '1.25rem' }` }
+                                                    />
+                                                </div>
+                                                <h3 
+                                                    set:html={ articles[4].title }
+                                                    class="text-white font-serif font-bold text-xs"
                                                 />
-                                                :
-                                                <img
-                                                    alt={ `Image for ${articles[5].title}` }
-                                                    srcset={`
-                                                    ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=300,height=300/${ articles[5].image },
-                                                    ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=600,height=600/${ articles[5].image } 2x
-                                                `}
-                                                    src={ `${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=300,height=300/${ articles[5].image }` }
-                                                    class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
-                                                />
-                                            }
+                                            </header>
                                         </div>
-                                    </figure>
-                                    <div>
-                                        <header class="p-3">
-                                            <div class="mb-1">
-                                                <img
-                                                    src={ articles[5].brand_logo_light } 
-                                                    class="inline-block"
-                                                    style={ `height: ${ articles[5]?.brand_logo_height ? articles[5]?.brand_logo_height : '1.25rem' }` }
-                                                />
+                                    </a>
+                                </article>
+                            </div>
+                            <div class="bg-dark row-start-5 row-end-6">
+                                <article class="w-full h-full">
+                                    <a href={ articles[5].link } class="grid card relative" style="grid-template-columns: 1fr 2fr;" target="_blank">
+                                        <figure class="flex relative w-full h-full max-w-full max-h-full">
+                                            <div class="crop relative overflow-hidden w-full">
+                                                {
+                                                    articles[5].brand_link == 'https://www.gamerevolution.com' ?
+                                                    <Image
+                                                        width="300" 
+                                                        height="300" 
+                                                        src={ articles[5].image }
+                                                        class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
+                                                        alt={ `Image for ${articles[5].title}` }
+                                                    />
+                                                    :
+                                                    <img
+                                                        alt={ `Image for ${articles[5].title}` }
+                                                        srcset={`
+                                                        ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=300,height=300/${ articles[5].image },
+                                                        ${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=600,height=600/${ articles[5].image } 2x
+                                                    `}
+                                                        src={ `${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=300,height=300/${ articles[5].image }` }
+                                                        class="w-auto max-w-none object-cover absolute object-top obeject-center top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4 h-[calc(100%+.125rem)]"
+                                                    />
+                                                }
                                             </div>
-                                            <h3 
-                                                set:html={ articles[5].title }
-                                                class="text-white font-serif font-bold text-xs"
-                                            />
-                                        </header>
-                                    </div>
-                                </a>
-                            </article>
+                                        </figure>
+                                        <div>
+                                            <header class="p-3">
+                                                <div class="mb-1">
+                                                    <img
+                                                        src={ articles[5].brand_logo_light } 
+                                                        class="inline-block"
+                                                        style={ `height: ${ articles[5]?.brand_logo_height ? articles[5]?.brand_logo_height : '1.25rem' }` }
+                                                    />
+                                                </div>
+                                                <h3 
+                                                    set:html={ articles[5].title }
+                                                    class="text-white font-serif font-bold text-xs"
+                                                />
+                                            </header>
+                                        </div>
+                                    </a>
+                                </article>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
+}
