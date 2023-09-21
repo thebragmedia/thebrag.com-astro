@@ -3,8 +3,6 @@ import { get } from '@libs/api'
 import NetworkMenu from '@components/blocks/NetworkMenu.astro'
 
 const [ networkList ] = await get( `${ import.meta.env.THE_BRAG_API }/networklist` )
-
-console.log(networkList)
 ---
 
 <a href="#" id="network-header" class="bg-primary top-0 z-50 w-full flex fixed h-6">
@@ -53,7 +51,7 @@ console.log(networkList)
         </div>
     </div>
 </a>
-{ networkList?.data &&  <NetworkMenu /> }
+{ networkList?.data?.verticals &&  <NetworkMenu verticals={ networkList.data.verticals } /> }
 
 <script>
     const networkHeader = document.getElementById('network-header')

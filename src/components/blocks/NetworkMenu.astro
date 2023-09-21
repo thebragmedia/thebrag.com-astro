@@ -1,12 +1,12 @@
 ---
-const { networkList } = Astro.props
+const { verticals } = Astro.props
 ---
 
 <div id="network-menu" class="hidden">
     <div class="w-full h-screen fixed z-40 top-6 overflow-y-scroll overflow-x-hidden mb-8">
         <div class="max-w-[60.625rem] m-auto p-8 relative z-40">
             {
-                networkList?.verticals && networkList.verticals.map( ({ title, sites }) => (
+                verticals && verticals.map( ({ title, sites }) => (
                     <div class="mb-8">
                         <div class="text-white font-serif border-b border-light mb-4 pb-4 pl-4 uppercase">
                             { title }
