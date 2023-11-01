@@ -8,7 +8,9 @@ import cloudflare from "@astrojs/cloudflare";
 export default defineConfig({
   integrations: [tailwind()],
   output: "server",
-  adapter: cloudflare(),
+  adapter: node({
+    mode: "standalone"
+  }),
   image: {
     domains: ["www.gamerevolution.com", "www.indiewire.com"]
   }
