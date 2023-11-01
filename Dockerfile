@@ -3,7 +3,7 @@ WORKDIR /app
 
 COPY . .
 
-RUN npm install && \
+RUN npm ci && \
     npm rebuild --arch=x64 --platform=linux --libc=musl sharp && \
     npm run build
 
