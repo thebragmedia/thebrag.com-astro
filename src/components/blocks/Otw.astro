@@ -3,6 +3,13 @@ import { getVotw, getRotw } from '@libs/api'
 
 const votw = await getVotw()
 const rotw = await getRotw()
+
+function decodeHtml(html: string) {
+    let txt = document.createElement('textarea')
+        txt.innerHTML = html
+    
+    return txt.value
+}
 ---
 <section class="bg-black">
     <div class="py-8 px-4 sm:flex sm:items-start">
@@ -17,7 +24,7 @@ const rotw = await getRotw()
                 </div>
             </a>
             <h4 class="mt-0 text-center md:mt-6 mb-4 font-medium text-white font-serif">
-                { votw.artist } - <span class="font-extralight">{ votw.song }</span>
+                { decodeHtml(votw.artist) } - <span class="font-extralight">{ decodeHtml(votw.song) }</span>
             </h4>
         </div>
 
@@ -29,10 +36,10 @@ const rotw = await getRotw()
                 class="relative block overflow-hidden h-[19.375rem] bg-cover bg-no-repeat bg-center rounded-2xl -indent-80" 
                 style={{ backgroundImage: `url(${ import.meta.env.IMAGES_URL }/cdn-cgi/image/fit=crop,width=360,height=360/${ rotw.image })` }}
                 rel="noreferrer"> 
-                    { rotw.artist } - { rotw.title }
+                    { decodeHtml(rotw.artist) } - { decodeHtml(rotw.title) }
             </a>
             <h4 class="mt-0 text-center md:mt-6 mb-4 font-medium text-white font-serif">
-                { rotw.artist } - <span class="font-extralight">{ rotw.title }</span>
+                { decodeHtml(rotw.artist) } - <span class="font-extralight">{ decodeHtml(rotw.title) }</span>
             </h4>
         </div>
     </div>
