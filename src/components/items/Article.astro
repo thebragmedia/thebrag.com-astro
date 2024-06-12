@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets'
 
-let { category, image, title, excerpt, link, brand_logo_light, brand_logo_dark, brand_logo_height, show_brand_logo, theme, brand_link, classes } = Astro.props
+let { category, image, title, excerpt, link, brand_logo_light, brand_logo_dark, brand_logo_height, show_brand_logo, show_excerpt, theme, brand_link, classes } = Astro.props
 
 if(theme == 'dark') {
     var brand_logo = brand_logo_dark
@@ -41,10 +41,13 @@ if(theme == 'dark') {
     }
     <h2 
         set:html={ title }
-        class="text-black font-serif font-bold text-base sm:px-4 mb-2 whitespace-normal"
+        class={ theme == 'light' ? 'text-white font-serif font-bold text-base sm:px-4 mb-2 whitespace-normal' : 'text-black font-serif font-bold text-base sm:px-4 mb-2 whitespace-normal' }
     />
-    <p
-        set:html={ excerpt }
-        class="text-black font-sans text-base sm:px-4 whitespace-normal"
-    />
+    {
+        excerpt && show_excerpt !== false &&
+        <p
+            set:html={ excerpt }
+            class="text-black font-sans text-base sm:px-4 whitespace-normal"
+        />
+    }
 </a>

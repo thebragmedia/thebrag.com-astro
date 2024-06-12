@@ -31,6 +31,17 @@ export async function getNetworkMustRead() {
     return data
 }
 
+export async function getWhatToWatch() {
+    const [ data, error ] = await get(import.meta.env.TB_WHAT_TO_WATCH_URL)
+
+    if (error) {
+        console.error(error.message, import.meta.env.TB_WHAT_TO_WATCH_URL)
+        return []
+    }
+
+    return data
+}
+
 export async function getVotw() {
     const [ data, error ] = await get(import.meta.env.TB_VOTW_URL)
 
