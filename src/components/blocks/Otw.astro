@@ -5,6 +5,8 @@ const votw = await getVotw();
 const rotw = await getRotw();
 
 function decodeHtml(str: string) {
+    if(str === null || str === undefined || str === '') return '';
+
     const translate_re = /&(nbsp|amp|quot|lt|gt);/g
     const translate = {
         "nbsp":" ",
@@ -43,7 +45,7 @@ function decodeHtml(str: string) {
                 >
                     <img
                         class="w-24 z-10 absolute top-1/2 left-1/2 transform -translate-x-2/4 -translate-y-2/4"
-                        src={`${import.meta.env.IMAGES_URL}/tb/icons/controller-play.svg`}
+                        src={`${import.meta.env.IMAGES_URL}/tb/hp/1/controller-play.svg`}
                         alt="Play"
                         title="Play"
                     />
