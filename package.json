@@ -13,7 +13,7 @@
     "@astrojs/node": "^8.3.3",
     "@astrojs/tailwind": "^5.1.0",
     "@fontsource/inter": "^5.0.15",
-    "@fontsource/poppins": "^5.0.8",
+    "@fontsource/poppins": "^5.1.1",
     "@glidejs/glide": "^3.6.0",
     "astro": "^4.16.18",
     "sharp": "^0.33.0",
