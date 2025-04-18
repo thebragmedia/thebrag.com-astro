@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@astrojs/node": "^8.3.3",
-    "@astrojs/tailwind": "^5.1.0",
+    "@astrojs/tailwind": "^5.1.5",
     "@fontsource/inter": "^5.0.15",
     "@fontsource/poppins": "^5.0.8",
     "@glidejs/glide": "^3.6.0",
