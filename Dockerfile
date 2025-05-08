@@ -1,4 +1,4 @@
-FROM node:lts-alpine as runtime
+FROM node:lts-alpine AS runtime
 WORKDIR /app
 
 COPY . .
