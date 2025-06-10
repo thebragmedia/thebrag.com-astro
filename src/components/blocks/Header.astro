@@ -31,12 +31,7 @@ const [ current_issue, error ] = await get( `https://thebrag.com/wp-json/tbm/nex
                     The Music Network
                 </a>
             </li>
-            <li class="flex items-center justify-evenly relative">
-                <a class="border-l border-light px-5 border-r" href="https://thebrag.com/jobs">
-                    <img src={ `${ import.meta.env.LOGOS_URL }/thebragjobs-light.png` } class="h-6" alt="">
-                </a>
-            </li>
-            { 
+            {
             current_issue?.data &&
                 <li class="flex overflow-hidden justify-center items-center px-5 text-[0.5625rem] capitalize font-thin">
                     <a href="https://au.rollingstone.com/subscribe-magazine/"target="_blank" class="relative z-10">
