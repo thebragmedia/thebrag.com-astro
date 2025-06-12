@@ -16,7 +16,7 @@
     "@fontsource/poppins": "^5.2.6",
     "@glidejs/glide": "^3.7.1",
     "astro": "^5.7.11",
-    "sharp": "^0.34.1",
+    "sharp": "^0.34.2",
     "shiki": "^3.4.0",
     "vscode-oniguruma": "^2.0.1"
   },
