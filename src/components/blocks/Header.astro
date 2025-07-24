@@ -31,20 +31,25 @@ const [ current_issue, error ] = await get( `https://thebrag.com/wp-json/tbm/nex
                     The Music Network
                 </a>
             </li>
-            {
-            current_issue?.data &&
-                <li class="flex overflow-hidden justify-center items-center px-5 text-[0.5625rem] capitalize font-thin">
-                    <a href="https://au.rollingstone.com/subscribe-magazine/"target="_blank" class="relative z-10">
-                        <img src={ `${ import.meta.env.LOGOS_URL }/rsaulogo.png` } class="h-3 drop-shadow-2xl" alt="">
-                        <span class="drop-shadow-2xl">
-                            { current_issue.data.issue } Out Now!
-                        </span>
-                    </a>
-                    <a href="https://au.rollingstone.com/subscribe-magazine/" class="block relative w-12 h-12" target="_blank">
-                        <img src={ `${ current_issue.data.cover_thumb }?w=80` } data-src={ `${ current_issue.data.cover_thumb }?w=80` } alt="" class="mag block m-1 rotate-6 absolute -left-6 top-0 opacity-70" style="width: 48px; transform .2s cubic-bezier(.6,-.28,.74,.05)">
-                    </a>
-                </li>
-            }
+            <li class="h-6 flex items-center px-5">
+                <a class="hover:text-primary" href="https://concreteplayground.com">
+                    Concrete Playground
+                </a>
+            </li>
+            <!--{-->
+            <!--current_issue?.data &&-->
+            <!--    <li class="flex overflow-hidden justify-center items-center px-5 text-[0.5625rem] capitalize font-thin">-->
+            <!--        <a href="https://au.rollingstone.com/subscribe-magazine/"target="_blank" class="relative z-10">-->
+            <!--            <img src={ `${ import.meta.env.LOGOS_URL }/rsaulogo.png` } class="h-3 drop-shadow-2xl" alt="">-->
+            <!--            <span class="drop-shadow-2xl">-->
+            <!--                { current_issue.data.issue } Out Now!-->
+            <!--            </span>-->
+            <!--        </a>-->
+            <!--        <a href="https://au.rollingstone.com/subscribe-magazine/" class="block relative w-12 h-12" target="_blank">-->
+            <!--            <img src={ `${ current_issue.data.cover_thumb }?w=80` } data-src={ `${ current_issue.data.cover_thumb }?w=80` } alt="" class="mag block m-1 rotate-6 absolute -left-6 top-0 opacity-70" style="width: 48px; transform .2s cubic-bezier(.6,-.28,.74,.05)">-->
+            <!--        </a>-->
+            <!--    </li>-->
+            <!--}-->
         </ul>
     </nav>
     <div class="w-60 flex justify-end items-center mr-6 border-l border-light px-5 border-r">
