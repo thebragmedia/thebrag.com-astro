@@ -10,66 +10,6 @@ const [ networkList ] = await get( `${ import.meta.env.THE_BRAG_API }/networklis
         {
             <img src="https://images-r2-1.thebrag.com/tb/uploads/2025/02/vinyl-media.png" alt="" class="h-6 block" style="padding: 4px 2px" />
         }
-        <div id="network-header-open">
-            <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="12.000017"
-                height="10.003227"
-                viewBox="0 0 12.000017 10.003227"
-                version="1.1"
-                id="svg849"
-            >
-                <g
-                    id="Group_318"
-                    data-name="Group 318"
-                    transform="translate(-466.54698,-32.48689)"
-                >
-                    <g
-                        id="Iconly_Bold_Arrow_-_Down_2"
-                        data-name="Iconly/Bold/Arrow - Down 2"
-                        transform="translate(460.547,25.49)"
-                    >
-                        <g
-                            id="Arrow_-_Down_2"
-                            data-name="Arrow - Down 2"
-                            transform="translate(6,7)">
-                            <path
-                                id="Arrow_-_Down_2-2"
-                                data-name="Arrow - Down 2"
-                                d="M 4.869,9.631 C 4.811,9.574 4.563,9.361 4.359,9.162 A 21.69,21.69 0 0 1 0.335,3.362 4.617,4.617 0 0 1 0,2.188 1.933,1.933 0 0 1 0.218,1.288 1.874,1.874 0 0 1 1.122,0.5 9.84,9.84 0 0 1 2.186,0.242 23.979,23.979 0 0 1 5.992,0 27.724,27.724 0 0 1 9.681,0.213 8.495,8.495 0 0 1 11.008,0.554 1.785,1.785 0 0 1 12,2.132 V 2.189 A 4.879,4.879 0 0 1 11.591,3.51 21.69,21.69 0 0 1 7.625,9.177 5.66,5.66 0 0 1 7.071,9.659 1.783,1.783 0 0 1 6.007,10 1.875,1.875 0 0 1 4.869,9.631"
-                                fill="#ffffff"
-                            />
-                        </g>
-                    </g>
-                </g>
-            </svg>         
-        </div>
-        <div id="network-header-close" class="hidden">
-            <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-white">
-                <path fill="#ffffff" d="M284.3 245.1l110.9-110.9c7.8-7.8 7.8-20.5 0-28.3s-20.5-7.8-28.3 0L256 216.8 145.1 105.9c-7.8-7.8-20.5-7.8-28.3 0s-7.8 20.5 0 28.3l110.9 110.9-110.8 110.8c-7.8 7.8-7.8 20.5 0 28.3 3.9 3.9 9 5.9 14.1 5.9s10.2-2 14.1-5.9L256 273.3l110.9 110.9c3.9 3.9 9 5.9 14.1 5.9s10.2-2 14.1-5.9c7.8-7.8 7.8-20.5 0-28.3L284.3 245.1z"/>
-            </svg>
-        </div>
     </div>
 </a>
 { networkList?.data?.verticals &&  <NetworkMenu verticals={ networkList.data.verticals } /> }
-
-<script>
-    const networkHeader = document.getElementById('network-header')
-    const networkMenu = document.getElementById('network-menu')
-    const open = document.getElementById('network-header-open')
-    const close = document.getElementById('network-header-close')
-    const bbody = document.getElementsByTagName('body')[0]
-
-    networkHeader?.addEventListener('click', e => {
-        e.preventDefault()
-
-        networkMenu?.classList.toggle('hidden')
-        networkMenu?.classList.toggle('h-full')
-        networkMenu?.classList.toggle('transition-opacity')
-        networkMenu?.classList.toggle('opacity-100')
-        bbody.classList.toggle('overflow-hidden')
-        bbody.classList.toggle('scrollbar-hidden')
-        open?.classList.toggle('hidden')
-        close?.classList.toggle('hidden')
-    })
-</script>
