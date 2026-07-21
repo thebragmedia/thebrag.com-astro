@@ -7,9 +7,6 @@ const [ networkList ] = await get( `${ import.meta.env.THE_BRAG_API }/networklis
 
 <a href="#" id="network-header" class="bg-primary top-0 z-50 w-full flex fixed h-6">
     <div class="flex items-center justify-center w-full">
-        {
-            <img src="https://images-r2-1.thebrag.com/tb/uploads/2025/02/vinyl-media.png" alt="" class="h-6 block" style="padding: 4px 2px" />
-        }
     </div>
 </a>
 { networkList?.data?.verticals &&  <NetworkMenu verticals={ networkList.data.verticals } /> }
