@@ -1,0 +1,20 @@
+---
+import Layout from '@layouts/Layout.astro'
+import Legal from '@components/blocks/Legal.astro'
+import body from '../legal/privacy-policy.html?raw'
+---
+
+<Layout
+	title="Privacy Policy | The Brag"
+	description="How personal information collected through The Brag website is collected, held, used and disclosed."
+	canonical="https://thebrag.com/privacy-policy/"
+	homeSchema={ false }
+>
+	<main class="mt-24 sm:mt-20 z-10 w-full max-w-[62.5rem] m-auto relative">
+		<Legal
+			heading="Privacy Policy"
+			updated="9 September 2026"
+			body={ body }
+		/>
+	</main>
+</Layout>

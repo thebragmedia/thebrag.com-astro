@@ -1,0 +1,81 @@
+---
+interface Props {
+	heading: string
+	updated?: string
+	body: string
+}
+
+const { heading, updated, body } = Astro.props
+---
+
+<article class="legal bg-white text-dark font-sans p-6 sm:p-10 mb-8">
+	<h1 class="font-serif text-3xl mb-2">{ heading }</h1>
+	{ updated && <p class="text-sm opacity-60 mb-8">Last updated: { updated }</p> }
+	<div set:html={ body } />
+</article>
+
+<!-- set:html output sits outside Astro's style scoping, so these rules are global but namespaced under .legal -->
+<style is:global>
+	.legal {
+		max-width: 50rem;
+		margin-left: auto;
+		margin-right: auto;
+		line-height: 1.6;
+	}
+
+	.legal h2 {
+		font-family: Poppins, sans-serif;
+		font-size: 1.125rem;
+		line-height: 1.35;
+		margin: 2.5rem 0 0.75rem;
+	}
+
+	.legal h2 .num {
+		color: #b98d5b;
+		margin-right: 0.25rem;
+	}
+
+	.legal p {
+		margin: 0 0 1rem;
+	}
+
+	.legal ol,
+	.legal ul {
+		margin: 0 0 1rem;
+		padding-left: 1.75rem;
+	}
+
+	.legal ol {
+		list-style: decimal;
+	}
+
+	.legal ol[type="a"] {
+		list-style: lower-alpha;
+	}
+
+	.legal ol[type="i"] {
+		list-style: lower-roman;
+	}
+
+	.legal ul {
+		list-style: disc;
+	}
+
+	.legal li {
+		margin-bottom: 0.75rem;
+	}
+
+	.legal li > ol,
+	.legal li > ul {
+		margin-top: 0.75rem;
+	}
+
+	.legal li > p {
+		margin: 0.75rem 0 0;
+	}
+
+	.legal a {
+		color: #b98d5b;
+		text-decoration: underline;
+	}
+</style>

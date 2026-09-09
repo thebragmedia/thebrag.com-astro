@@ -1,6 +1,22 @@
 {
     "rewrites": [
       {
+        "source": "/terms-of-use",
+        "destination": "/terms-of-use"
+      },
+      {
+        "source": "/terms-of-use/",
+        "destination": "/terms-of-use"
+      },
+      {
+        "source": "/privacy-policy",
+        "destination": "/privacy-policy"
+      },
+      {
+        "source": "/privacy-policy/",
+        "destination": "/privacy-policy"
+      },
+      {
         "source": "/:match",
         "destination": "https://thebrag.com/:match/"
       },
